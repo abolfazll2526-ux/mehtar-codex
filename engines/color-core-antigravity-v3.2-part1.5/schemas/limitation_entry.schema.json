@@ -1,0 +1,40 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "severity": {
+      "enum": [
+        "CRITICAL",
+        "HIGH",
+        "MEDIUM",
+        "LOW",
+        "SCOPE_DEFERRED"
+      ],
+      "title": "Severity",
+      "type": "string"
+    },
+    "area": {
+      "title": "Area",
+      "type": "string"
+    },
+    "description": {
+      "title": "Description",
+      "type": "string"
+    },
+    "mitigation_or_next_phase": {
+      "title": "Mitigation Or Next Phase",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "severity",
+    "area",
+    "description",
+    "mitigation_or_next_phase"
+  ],
+  "title": "LimitationEntrySchema",
+  "type": "object"
+}

@@ -1,0 +1,52 @@
+{
+  "version": "3.2-part1.5",
+  "base_version": "v3.2-part1.4 (over v1.1.0 + untouched Gemini v3.2-part1.3)",
+  "part1_technical_status": "EXECUTED_PASS",
+  "production_readiness_status": "NOT_READY_PENDING_PRODUCTION_GATES",
+  "gate_stop": "STOP_BEFORE_PART2_AND_CHAPTER4",
+  "pytest_runs": {
+    "before_p14_assertion_fix": {
+      "status": "EXECUTED_FAIL_AS_EXPECTED_PROVED_CAP_FIX",
+      "collected": 67,
+      "passed": 66,
+      "failed": 1,
+      "failed_test": "test_p14_combined_key_fill_cap_feathered_ref_glasses_product_hardclip_and_lightlock",
+      "reason": "Old v1.4 assertion expected 0.40 EV (145.45% of actual skin 0.275 EV); v1.5 produced exact 0.22 EV (80.00%).",
+      "log": "reports_p1_5/raw_pytest_before_p14_assertion_fix.log"
+    },
+    "final_v32_p1_5_full_suite": {
+      "status": "EXECUTED_PASS",
+      "collected": 80,
+      "passed": 80,
+      "failed": 0,
+      "skipped": 0,
+      "duration_sec": 5.79,
+      "log": "reports_p1_5/raw_pytest_final_p1_5.log"
+    }
+  },
+  "implementation_items": {
+    "colorbuffer_v110_to_ch3_v010_explicit_bridge": "EXECUTED_PASS",
+    "colorbuffer_mapping_matrix_documented": "EXECUTED_PASS",
+    "full_scene_pipeline_slog3_idt_kf_odt_retouch_via_bridge": "EXECUTED_PASS",
+    "safe_sdr_path_no_inverse_odt_via_bridge": "EXECUTED_PASS",
+    "cap_80pct_actual_skin_ev_measured_via_log2_y": "EXECUTED_PASS",
+    "feathered_055_145pct_violation_fixed_to_80pct": "EXECUTED_PASS",
+    "combined_key_fill_bounds_minus050_plus060_documented_and_independent": "EXECUTED_PASS",
+    "negative_key_positive_fill_sign_guard": "EXECUTED_PASS",
+    "two_faces_glasses_normals_hardclip_product_locks": "EXECUTED_PASS",
+    "pts_negative_fraction_timebase_and_reset_regressions": "EXECUTED_PASS",
+    "illegal_color_state_transitions_blocked": "EXECUTED_PASS"
+  },
+  "production_readiness_gates_not_defects": {
+    "real_camera_footage_multi_frame_test": "NOT_ASSESSED",
+    "real_data_calibrated_segmentation_and_hardclip_models": "NOT_ASSESSED",
+    "human_colorist_ab_review": "NOT_ASSESSED",
+    "deployment_os_isolation_and_etc_mehtar_trust_anchor": "NOT_ASSESSED",
+    "external_ed25519_signing_service_and_hsm": "NOT_ASSESSED"
+  },
+  "preserved_archives": {
+    "v0.1.0": "/home/antigravity/mehtar_color_core_v0.1.0.zip",
+    "v1.1.0": "/home/antigravity/mehtar_color_core_v1.1.0.zip",
+    "v3.2-part1.4": "/home/antigravity/mehtar_color_core_v32_p1_4.zip"
+  }
+}

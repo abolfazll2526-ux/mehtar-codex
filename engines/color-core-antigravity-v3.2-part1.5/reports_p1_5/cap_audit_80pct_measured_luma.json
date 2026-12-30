@@ -1,0 +1,185 @@
+{
+  "measurement_method": "log2(Y_out / Y_in) AP1 luminance on output pixels",
+  "rows": [
+    {
+      "case": "full_alpha_bright_key05_fill06",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.04,
+      "ev_key": 0.5,
+      "ev_fill": 0.6,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.5,
+        "eye_ev_measured": 0.4,
+        "eye_to_skin_pct": 80.0
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.5,
+        "eye_ev_measured": 0.4,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "feathered_055_bright_key05_fill00",
+      "face_alpha": 0.55,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.04,
+      "ev_key": 0.5,
+      "ev_fill": 0.0,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.275,
+        "eye_ev_measured": 0.4,
+        "eye_to_skin_pct": 145.45
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.275,
+        "eye_ev_measured": 0.22,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "feathered_055_bright_key05_fill06",
+      "face_alpha": 0.55,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.04,
+      "ev_key": 0.5,
+      "ev_fill": 0.6,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.275,
+        "eye_ev_measured": 0.4,
+        "eye_to_skin_pct": 145.45
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.275,
+        "eye_ev_measured": 0.22,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "full_alpha_dark_clamped_060",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.04,
+      "eye_rgb": 0.04,
+      "ev_key": 0.5,
+      "ev_fill": 0.6,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.6,
+        "eye_ev_measured": 0.48,
+        "eye_to_skin_pct": 80.0
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.6,
+        "eye_ev_measured": 0.48,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "full_alpha_dark_unclamped_035",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.02,
+      "eye_rgb": 0.02,
+      "ev_key": 0.2,
+      "ev_fill": 0.15,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.35,
+        "eye_ev_measured": 0.28,
+        "eye_to_skin_pct": 80.0
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.35,
+        "eye_ev_measured": 0.28,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "feathered_055_dark_fill06",
+      "face_alpha": 0.55,
+      "skin_rgb": 0.02,
+      "eye_rgb": 0.02,
+      "ev_key": 0.0,
+      "ev_fill": 0.6,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.33,
+        "eye_ev_measured": 0.48,
+        "eye_to_skin_pct": 145.45
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.33,
+        "eye_ev_measured": 0.264,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "full_alpha_negative_key_050",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.2,
+      "ev_key": -0.5,
+      "ev_fill": 0.0,
+      "v32_p1_4": {
+        "skin_ev_measured": -0.5,
+        "eye_ev_measured": -0.4,
+        "eye_to_skin_pct": 80.0
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": -0.5,
+        "eye_ev_measured": -0.4,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "feathered_055_negative_key_050",
+      "face_alpha": 0.55,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.2,
+      "ev_key": -0.5,
+      "ev_fill": 0.0,
+      "v32_p1_4": {
+        "skin_ev_measured": -0.275,
+        "eye_ev_measured": -0.4,
+        "eye_to_skin_pct": 145.45
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": -0.275,
+        "eye_ev_measured": -0.22,
+        "eye_to_skin_pct": 80.0
+      }
+    },
+    {
+      "case": "negative_key_positive_fill_sign_guard",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.04,
+      "ev_key": -0.3,
+      "ev_fill": 0.5,
+      "v32_p1_4": {
+        "skin_ev_measured": -0.3,
+        "eye_ev_measured": 0.0,
+        "eye_to_skin_pct": -0.0
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": -0.3,
+        "eye_ev_measured": 0.0,
+        "eye_to_skin_pct": -0.0
+      }
+    },
+    {
+      "case": "positive_fill_only_bright_skin",
+      "face_alpha": 1.0,
+      "skin_rgb": 0.35,
+      "eye_rgb": 0.04,
+      "ev_key": 0.0,
+      "ev_fill": 0.5,
+      "v32_p1_4": {
+        "skin_ev_measured": 0.0,
+        "eye_ev_measured": 0.0,
+        "eye_to_skin_pct": null
+      },
+      "v32_p1_5": {
+        "skin_ev_measured": 0.0,
+        "eye_ev_measured": 0.0,
+        "eye_to_skin_pct": null
+      }
+    }
+  ]
+}

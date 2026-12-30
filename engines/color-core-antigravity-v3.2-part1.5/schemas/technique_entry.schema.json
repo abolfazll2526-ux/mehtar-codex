@@ -1,0 +1,49 @@
+{
+  "properties": {
+    "id": {
+      "title": "Id",
+      "type": "string"
+    },
+    "chapter": {
+      "title": "Chapter",
+      "type": "string"
+    },
+    "name": {
+      "title": "Name",
+      "type": "string"
+    },
+    "status": {
+      "enum": [
+        "EXECUTED_PASS",
+        "EXECUTED_FAIL",
+        "UNTESTED",
+        "NOT_ASSESSED"
+      ],
+      "title": "Status",
+      "type": "string"
+    },
+    "implementation_ref": {
+      "title": "Implementation Ref",
+      "type": "string"
+    },
+    "evidence_ref": {
+      "title": "Evidence Ref",
+      "type": "string"
+    },
+    "notes": {
+      "title": "Notes",
+      "type": "string"
+    }
+  },
+  "required": [
+    "id",
+    "chapter",
+    "name",
+    "status",
+    "implementation_ref",
+    "evidence_ref",
+    "notes"
+  ],
+  "title": "TechniqueEntrySchema",
+  "type": "object"
+}

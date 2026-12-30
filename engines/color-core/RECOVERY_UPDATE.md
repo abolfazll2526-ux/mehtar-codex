@@ -1,0 +1,2 @@
+# Update — 2026-12-30
+Original Antigravity v0.1.0, v1.1.0, v3.2-part1.4 and v3.2-part1.5 have been recovered with exact SHA-256 and CRC matches. Previous STATUS.md describes the historical state when the Astra rebuild was imported; the missing-archives condition is now resolved. Original v3.2-part1.5 source is preserved separately at ../color-core-antigravity-v3.2-part1.5. No code was overwritten and no independent execution was performed as part of this recovery.

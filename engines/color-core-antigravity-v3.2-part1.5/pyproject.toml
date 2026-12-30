@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mehtar-color-core"
+version = "1.1.0"
+description = "MEHTAR Creative Color Intelligence Core v1.1.0 — Optimized CPU-only Scene-Referred & Perceptual Color Science Engine"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "LicenseRef-Mehtar-Internal-v0.1"
+dependencies = [
+    "numpy",
+    "opencv-python-headless",
+    "opencolorio",
+    "colour-science",
+    "scipy",
+    "pydantic",
+    "pyyaml",
+    "psutil",
+    "pillow",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "hypothesis",
+    "matplotlib",
+]
+
+[project.scripts]
+mehtar-color = "mehtar_color.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["mehtar_color*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v --tb=short"

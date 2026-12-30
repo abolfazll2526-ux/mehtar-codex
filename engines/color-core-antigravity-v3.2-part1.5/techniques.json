@@ -1,0 +1,234 @@
+{
+  "engine": "MEHTAR Creative Color Intelligence Core",
+  "version": "0.1.0",
+  "scope": "Phase 0, Chapter 1 (Advanced Scene-Referred Color Science), Chapter 2 (Perceptual Color & Artistic Judgment)",
+  "generated_at_utc": "2026-12-26T11:07:00Z",
+  "status_legend": ["EXECUTED_PASS", "EXECUTED_FAIL", "UNTESTED", "NOT_ASSESSED"],
+  "techniques": [
+    {
+      "id": "P0-BUF-01",
+      "chapter": "Phase 0",
+      "name": "Explicit immutable ColorBuffer contract (color_space, primaries, TF, range, depth, state, PTS/fps/SHA256, operation_history)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/core/buffer.py",
+      "evidence_ref": "tests/test_phase0_and_ingest.py::test_color_buffer_contract_and_immutability",
+      "notes": "Read-only numpy backing array; full provenance dictionary validated against schemas/color_buffer_metadata.schema.json."
+    },
+    {
+      "id": "P0-GUARD-01",
+      "chapter": "Phase 0",
+      "name": "Double-transform prevention (IDT, ODT, linearization, RGC)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/core/buffer.py",
+      "evidence_ref": "tests/test_phase0_and_ingest.py::test_double_transform_prevention",
+      "notes": "Raises DoubleTransformError when IDT, ODT, linearization, or RGC is attempted twice."
+    },
+    {
+      "id": "CH1-INGEST-01",
+      "chapter": "Chapter 1",
+      "name": "Read-only ffprobe audit, metadata extraction, conflict ADVISORY, and UNKNOWN profile blocking",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/ingest/profile_audit.py",
+      "evidence_ref": "tests/test_phase0_and_ingest.py::test_profile_audit_real_ffprobe_and_conflict_advisory",
+      "notes": "SHA256 verified before and after ffprobe. Filename/tag/histogram treated as non-conclusive cues; conflicts emit ADVISORY and keep profile UNKNOWN."
+    },
+    {
+      "id": "CH1-INGEST-02",
+      "chapter": "Chapter 1",
+      "name": "Aggressive Inverse ODT block on compressed SDR (SAFE_SDR path enforcement)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/ingest/profile_audit.py",
+      "evidence_ref": "tests/test_phase0_and_ingest.py::test_profile_audit_real_ffprobe_and_conflict_advisory",
+      "notes": "Raises AggressiveInverseODTBlockedError on SDR."
+    },
+    {
+      "id": "CH1-OCIO-01",
+      "chapter": "Chapter 1",
+      "name": "Validated OCIO v2.6.0 config (studio-config-v2.2.0_aces-v1.3_ocio-v2.4) IDT -> ACES2065-1 / ACEScg / ACEScct & SDR Output Transform",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/color_management/ocio_manager.py",
+      "evidence_ref": "tests/test_chapter1_color_science.py::test_ocio_idt_exposure_wb_modes_and_post_odt_logo",
+      "notes": "Real colorspace, display, view, and look IDs validated directly against OCIO config; unknown identifiers raise OCIOConfigError."
+    },
+    {
+      "id": "CH1-EXP-WB-01",
+      "chapter": "Chapter 1",
+      "name": "Linear exposure (2**EV) and 3-mode White Balance (midgray luminance, frame mean, raw gain)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/color_management/ocio_manager.py",
+      "evidence_ref": "tests/test_chapter1_color_science.py::test_ocio_idt_exposure_wb_modes_and_post_odt_logo",
+      "notes": "18% gray treated strictly as neutral luminance reference, not a skin brightness target."
+    },
+    {
+      "id": "CH1-LOGO-01",
+      "chapter": "Chapter 1",
+      "name": "Post-ODT color-managed brand logo/graphic compositing",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/color_management/ocio_manager.py",
+      "evidence_ref": "artifacts_evidence/04_post_odt_brand_logo.png",
+      "notes": "sRGB->linear->BT.1886 matched post-ODT; alpha==0 background pixels bit-exact unchanged; pre-ODT call blocked."
+    },
+    {
+      "id": "CH1-SLOG3-01",
+      "chapter": "Chapter 1",
+      "name": "Sony S-Log3 forward/inverse with double-normalization domain guard",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/color_management/curves.py",
+      "evidence_ref": "reports/scientific_metrics.json",
+      "notes": "Matches colour-science 0.4.7 with diff=0.0 at codes 95 (0.0), 420 (0.18), 598 (0.900839670409). Explicitly avoids limited-range trap turning 95 into 36.202."
+    },
+    {
+      "id": "CH1-HL-01",
+      "chapter": "Chapter 1",
+      "name": "Highlight diagnostics taxonomy (NORMAL, SUPER_WHITE, DISPLAY_CLIP, PROBABLE_CHANNEL_CLIP, HARD_CLIP) & ACEScg > 0.98 safety",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/highlight_diagnostics/diagnostics.py",
+      "evidence_ref": "tests/test_chapter1_color_science.py::test_highlight_diagnostics_and_raw_reconstruction",
+      "notes": "ACEScg 0.98 and 2.5 are NOT classified as hard clipping. Encoded camera RGB limitation logged explicitly."
+    },
+    {
+      "id": "CH1-HL-02",
+      "chapter": "Chapter 1",
+      "name": "Synthetic RAW native-space pre-matrix estimated channel reconstruction & camera subspace projection",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/highlight_diagnostics/diagnostics.py",
+      "evidence_ref": "tests/test_chapter1_color_science.py::test_highlight_diagnostics_and_raw_reconstruction",
+      "notes": "Tagged ESTIMATED_NOT_DEFINITIVE. Blocked for encoded RGB. Core checked against darkening into gray blob. Max unclipped channel deviation < 1e-12."
+    },
+    {
+      "id": "CH1-RGC-01",
+      "chapter": "Chapter 1",
+      "name": "Official ACES 1.3 Reference Gamut Compression (Equations 1-6 & inverse 4b)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/color_management/rgc.py",
+      "evidence_ref": "reports/scientific_metrics.json",
+      "notes": "Max abs diff vs OCIO built-in Look = 2.80e-7. At d=l, dc=[1.0, 1.0, 1.0]. Tested A=0, A<0, d>l negative retention, and hypothesis exposure invariance."
+    },
+    {
+      "id": "CH1-FFMPEG-01",
+      "chapter": "Chapter 1",
+      "name": "FFmpeg 10-bit / float32 I/O, gbrpf32le G,B,R round-trip, raw BT.709 limited math, FFV1 & ProRes super-white preservation",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/decode_encode/ffmpeg_io.py",
+      "evidence_ref": "reports/superwhite_probe.json",
+      "notes": "Both raw_python_yuv10 (err=0.0 codes) and zscale_yuv10 (err=8.71e-8) preserved [64, 502, 940, 960, 980, 1000, 1019] across FFV1, ProRes 4444, and ProRes HQ synthetic uniform patches."
+    },
+    {
+      "id": "CH1-FFMPEG-02",
+      "chapter": "Chapter 1",
+      "name": "Rec.709 SDR export with explicit matrix/transfer/primaries/range/dither tags and pre-clamp stats",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/decode_encode/ffmpeg_io.py",
+      "evidence_ref": "tests/test_ffmpeg_precision.py::test_sdr_rec709_encode_tags_and_pre_clamp_stats",
+      "notes": "ffprobe verified tv/bt709/bt709/bt709 tags and pre_clamp_stats reported unclamped min/max/neg/>1."
+    },
+    {
+      "id": "CH2-MODEL-01",
+      "chapter": "Chapter 2",
+      "name": "DisplaySpec BT.1886 EOTF (D65, Lw/Lb, double-linearization block, black_offset_normalized flag)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/perceptual_analysis/models.py",
+      "evidence_ref": "tests/test_chapter2_perceptual.py::test_bt1886_double_linearization_blocked_and_black_offset_tracked",
+      "notes": "Rejects raw SCENE_REFERRED buffers."
+    },
+    {
+      "id": "CH2-MODEL-02",
+      "chapter": "Chapter 2",
+      "name": "Linear Rec.709 <-> OKLab <-> OKLCh & exact inverse consistency",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/perceptual_analysis/models.py",
+      "evidence_ref": "tests/test_chapter2_perceptual.py::test_oklab_roundtrip_property",
+      "notes": "Uses Ottosson 2021-01-25 forward matrices with exact float64 np.linalg.inv inverses; verified against colour-science XYZ_to_Oklab."
+    },
+    {
+      "id": "CH2-MODEL-03",
+      "chapter": "Chapter 2",
+      "name": "Direct Linear Rec.709 -> XYZ (D65) -> CIELAB & Sharma CIEDE2000 (34/34 pairs)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/perceptual_analysis/models.py",
+      "evidence_ref": "reports/scientific_metrics.json",
+      "notes": "Max abs error vs published 4dp Sharma table = 4.95e-5; max abs error vs colour-science 0.4.7 = 0.0."
+    },
+    {
+      "id": "CH2-PALETTE-01",
+      "chapter": "Chapter 2",
+      "name": "Full-frame circular hue histogram, independent achromatic share, Matsuda advisory harmony, saliency proxy, rare color preservation",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/perceptual_analysis/palette_and_saliency.py",
+      "evidence_ref": "artifacts_evidence/evidence_summary.json",
+      "notes": "20% chromatic frame sums to 0.20 (achromatic=0.80). Small logo (<1%) preserved. Semantic weight & gaze direction remain NOT_ASSESSED without ROI."
+    },
+    {
+      "id": "CH2-GAMUT-01",
+      "chapter": "Chapter 2",
+      "name": "Rec.709 C_max(L,h) gamut pressure detector with shared mask & healthy falsification test (L=0.75, C=0.19, h=140)",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/protection_and_color_ops/protection_and_gamut.py",
+      "evidence_ref": "tests/test_chapter2_perceptual.py::test_mandatory_gamut_falsification_l075_c019_h140",
+      "notes": "RGB=[0.12634, 0.58813, 0.07131], C_max=0.24144, C_rel=0.78693; NOT flagged as defect. Intentional flat graphics also skipped."
+    },
+    {
+      "id": "CH2-PROT-01",
+      "chapter": "Chapter 2",
+      "name": "Mandatory ProtectionBundle (6 categories), provenance checks, UNKNOWN blocking, and bit-exact host pass-through",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/protection_and_color_ops/protection_and_gamut.py",
+      "evidence_ref": "tests/test_chapter2_perceptual.py::test_protection_bundle_strict_validation_and_bit_exact_passthrough",
+      "notes": "0 bit mismatches on untouched/protected pixels. Bare verified=True rejected. NaN/shape/frame mismatches rejected."
+    },
+    {
+      "id": "CH2-TEMP-01",
+      "chapter": "Chapter 2",
+      "name": "Real-time EMA temporal palette (dt-based), 0/360 wrap, cut reset, hysteresis & recomputed error on reported angle",
+      "status": "EXECUTED_PASS",
+      "implementation_ref": "mehtar_color/temporal_palette/tracker.py",
+      "evidence_ref": "tests/test_chapter2_perceptual.py::test_temporal_palette_ema_wrap_cut_and_recomputed_error",
+      "notes": "Handles ACHROMATIC_NEUTRAL and NO_EVIDENCE explicitly."
+    },
+    {
+      "id": "EXT-RAW-REAL",
+      "chapter": "Validation",
+      "name": "Real camera RAW / Log footage A/B evaluation & independent colorist aesthetic judging",
+      "status": "NOT_ASSESSED",
+      "implementation_ref": "N/A",
+      "evidence_ref": "limitations.json",
+      "notes": "Real production camera rushes have not been supplied yet; synthetic numeric pass does NOT prove artistic quality."
+    },
+    {
+      "id": "EXT-TRACKER",
+      "chapter": "Validation",
+      "name": "Video mask tracking quality across real camera motion",
+      "status": "NOT_ASSESSED",
+      "implementation_ref": "N/A",
+      "evidence_ref": "limitations.json",
+      "notes": "Only synthetic soft-mask transitions tested; no validated tracker integrated in v0.1.0."
+    },
+    {
+      "id": "EXT-FILMCRAFT",
+      "chapter": "Integration",
+      "name": "FilmCraft native capabilities & execution integration",
+      "status": "NOT_ASSESSED",
+      "implementation_ref": "N/A",
+      "evidence_ref": "limitations.json",
+      "notes": "No FilmCraft binary/API or test fixture was available in this environment; zero native capabilities claimed."
+    },
+    {
+      "id": "EXT-EFFECTCRAFT",
+      "chapter": "Integration",
+      "name": "EffectCraft native capabilities & execution integration",
+      "status": "NOT_ASSESSED",
+      "implementation_ref": "N/A",
+      "evidence_ref": "limitations.json",
+      "notes": "No EffectCraft binary/API or test fixture was available in this environment; zero native capabilities claimed."
+    },
+    {
+      "id": "DEFERRED-CH3",
+      "chapter": "Scope Deferred",
+      "name": "Segmentation, Relighting, Film Look, and Automatic Grading Engine",
+      "status": "UNTESTED",
+      "implementation_ref": "N/A (deferred to later phases per spec)",
+      "evidence_ref": "limitations.json",
+      "notes": "Explicitly excluded from v0.1.0 scope."
+    }
+  ]
+}

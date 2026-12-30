@@ -1,0 +1,62 @@
+[
+  {
+    "dimension": "pixels",
+    "v110_field": "data: ndarray (H,W,3)",
+    "ch3_field": "data: float32 read-only ndarray (H,W,3)",
+    "rule": "Require finite float32 (H,W,3); block silent lossy truncation from other dtypes."
+  },
+  {
+    "dimension": "color_state",
+    "v110_field": "color_space, primaries, transfer_function, scene_display_state",
+    "ch3_field": "color_space (BufferColorSpace), domain (BufferDomain)",
+    "rule": "Explicit closed mapping; reject UNKNOWN/BLOCKED_UNKNOWN or ambiguous states."
+  },
+  {
+    "dimension": "odt_and_flags",
+    "v110_field": "flags (odt_applied, idt_applied, linearized, rgc_applied, inverse_odt_applied)",
+    "ch3_field": "odt_applied: bool",
+    "rule": "Preserved verbatim (False for Safe SDR / scene-linear / camera_log; True post-ODT)."
+  },
+  {
+    "dimension": "source_and_frame_id",
+    "v110_field": "timing.source_path, timing.frame_index",
+    "ch3_field": "source_id, frame_id",
+    "rule": "Non-empty source_path and non-bool int frame_index >= 0."
+  },
+  {
+    "dimension": "pts_and_time_base",
+    "v110_field": "timing.pts, timing.time_base (str rational), timing.pts_time_sec",
+    "ch3_field": "timestamp: TimestampContract(pts, time_base_num, time_base_den)",
+    "rule": "Strict Fraction parse; negative valid PTS preserved; reject missing pts/time_base."
+  },
+  {
+    "dimension": "ingest_hash",
+    "v110_field": "timing.source_sha256 (container/file hash or None)",
+    "ch3_field": "ingest_frame_sha256 (pixel <f4 array SHA-256)",
+    "rule": "Kept strictly separate; container hash stored in bridge metadata, never substituted for pixel hash."
+  },
+  {
+    "dimension": "hard_clip_evidence",
+    "v110_field": "raw_encoding_ceiling (no signed HardClipEvidence)",
+    "ch3_field": "hard_clip_evidence: HardClipEvidence",
+    "rule": "Must be supplied explicitly; if omitted, fail-closed status is UNKNOWN (never fake VERIFIED_NONE)."
+  },
+  {
+    "dimension": "ingest_attestation",
+    "v110_field": "(absent in v1.1.0)",
+    "ch3_field": "ingest_attestation: Optional[IngestAttestationRecord]",
+    "rule": "Unattested v1.1.0 imports are forcibly marked DIAGNOSTIC_ONLY_NOT_FOR_PRODUCTION."
+  },
+  {
+    "dimension": "display_spec",
+    "v110_field": "metadata_extra['display_spec'] (Ch2 DisplaySpec dict)",
+    "ch3_field": "display_spec: Optional[DisplaySpecV01]",
+    "rule": "Explicit conversion; mandatory on DISPLAY_LINEAR/DISPLAY_ENCODED, forbidden on CAMERA_LOG/SCENE_LINEAR."
+  },
+  {
+    "dimension": "history_provenance",
+    "v110_field": "operation_history: tuple[OperationRecord, ...]",
+    "ch3_field": "transform_history: tuple[TransformStepRecord, ...]",
+    "rule": "Never fabricates OCIO receipts for pre-bridge steps; reverse appends explicit OperationRecord entries."
+  }
+]

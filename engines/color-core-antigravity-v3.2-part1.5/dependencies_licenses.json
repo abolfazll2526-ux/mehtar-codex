@@ -1,0 +1,197 @@
+{
+  "python_version": "3.12.16",
+  "platform": "Linux-6.18.65-x86_64-with-glibc2.39",
+  "system_tools": [
+    {
+      "name": "ffmpeg",
+      "version": "ffmpeg version 6.1.1-3ubuntu5 Copyright (c) 2000-2023 the FFmpeg developers",
+      "license": "GPL-2.0+ (Ubuntu noble build --enable-gpl)"
+    },
+    {
+      "name": "ffprobe",
+      "version": "ffprobe version 6.1.1-3ubuntu5 Copyright (c) 2007-2023 the FFmpeg developers",
+      "license": "GPL-2.0+ (Ubuntu noble build --enable-gpl)"
+    },
+    {
+      "name": "libzimg",
+      "version": "libzimg.so.2 (system linked via ffmpeg)",
+      "license": "WTFPL / Public Domain"
+    }
+  ],
+  "python_packages": [
+    {
+      "name": "annotated-types",
+      "version": "0.8.0",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "colour-science",
+      "version": "0.4.7",
+      "license": "BSD-3-Clause",
+      "homepage": ""
+    },
+    {
+      "name": "contourpy",
+      "version": "1.4.0",
+      "license": "BSD-3-Clause",
+      "homepage": ""
+    },
+    {
+      "name": "cycler",
+      "version": "0.12.1",
+      "license": "Copyright (c) 2015, matplotlib project\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with ...",
+      "homepage": ""
+    },
+    {
+      "name": "fonttools",
+      "version": "4.69.1",
+      "license": "MIT",
+      "homepage": "http://github.com/fonttools/fonttools"
+    },
+    {
+      "name": "hypothesis",
+      "version": "6.179.0",
+      "license": "MPL-2.0",
+      "homepage": ""
+    },
+    {
+      "name": "iniconfig",
+      "version": "2.3.1",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "kiwisolver",
+      "version": "1.5.1",
+      "license": "=========================\n The Kiwi licensing terms\n=========================\nKiwi is licensed under the terms of the...",
+      "homepage": ""
+    },
+    {
+      "name": "matplotlib",
+      "version": "3.11.2",
+      "license": "License agreement for matplotlib versions 1.3.0 and later\n =========================================================\n...",
+      "homepage": ""
+    },
+    {
+      "name": "numpy",
+      "version": "2.5.5",
+      "license": "BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0",
+      "homepage": ""
+    },
+    {
+      "name": "opencolorio",
+      "version": "2.6.0",
+      "license": "Copyright Contributors to the OpenColorIO Project.",
+      "homepage": "https://opencolorio.org/"
+    },
+    {
+      "name": "opencv-python-headless",
+      "version": "5.1.0.95",
+      "license": "Apache 2.0",
+      "homepage": "https://github.com/opencv/opencv-python"
+    },
+    {
+      "name": "packaging",
+      "version": "26.4",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "homepage": ""
+    },
+    {
+      "name": "pillow",
+      "version": "13.0.0",
+      "license": "MIT-CMU",
+      "homepage": ""
+    },
+    {
+      "name": "pip",
+      "version": "26.3.1",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "pluggy",
+      "version": "1.7.0",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "psutil",
+      "version": "7.2.2",
+      "license": "BSD-3-Clause",
+      "homepage": "https://github.com/giampaolo/psutil"
+    },
+    {
+      "name": "pydantic",
+      "version": "2.14.4",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "pydantic_core",
+      "version": "2.50.5",
+      "license": "MIT",
+      "homepage": "https://github.com/pydantic/pydantic"
+    },
+    {
+      "name": "Pygments",
+      "version": "2.21.1",
+      "license": "BSD-2-Clause",
+      "homepage": ""
+    },
+    {
+      "name": "pyparsing",
+      "version": "3.3.4",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "pytest",
+      "version": "9.2.0",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "python-dateutil",
+      "version": "4.0.0",
+      "license": "BSD-3-Clause",
+      "homepage": ""
+    },
+    {
+      "name": "PyYAML",
+      "version": "6.0.5",
+      "license": "MIT",
+      "homepage": "https://pyyaml.org/"
+    },
+    {
+      "name": "scipy",
+      "version": "1.18.1",
+      "license": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\n All rights reserved.\n\n Redistribution and use in sou...",
+      "homepage": ""
+    },
+    {
+      "name": "sortedcontainers",
+      "version": "2.4.0",
+      "license": "Apache 2.0",
+      "homepage": "http://www.grantjenks.com/docs/sortedcontainers/"
+    },
+    {
+      "name": "typing-inspection",
+      "version": "0.4.5",
+      "license": "MIT",
+      "homepage": ""
+    },
+    {
+      "name": "typing_extensions",
+      "version": "4.16.0",
+      "license": "PSF-2.0",
+      "homepage": ""
+    },
+    {
+      "name": "tzdata",
+      "version": "2026.6",
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/python/tzdata"
+    }
+  ]
+}

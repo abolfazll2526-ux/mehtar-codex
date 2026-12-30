@@ -1,0 +1,144 @@
+{
+  "$defs": {
+    "ProtectionEntrySchema": {
+      "properties": {
+        "category": {
+          "enum": [
+            "skin",
+            "product",
+            "logo",
+            "brand_color",
+            "intentional_lighting",
+            "critical_color_info"
+          ],
+          "title": "Category",
+          "type": "string"
+        },
+        "state": {
+          "enum": [
+            "VERIFIED_PRESENT",
+            "VERIFIED_ABSENT",
+            "UNKNOWN"
+          ],
+          "title": "State",
+          "type": "string"
+        },
+        "has_mask": {
+          "title": "Has Mask",
+          "type": "boolean"
+        },
+        "mask_source": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask Source"
+        },
+        "mask_method": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask Method"
+        },
+        "mask_verifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Mask Verifier"
+        },
+        "mask_coverage": {
+          "maximum": 1.0,
+          "minimum": 0.0,
+          "title": "Mask Coverage",
+          "type": "number"
+        },
+        "mask_full_protected_pixels": {
+          "minimum": 0,
+          "title": "Mask Full Protected Pixels",
+          "type": "integer"
+        },
+        "absence_evidence": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Evidence"
+        },
+        "absence_verifier": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Absence Verifier"
+        },
+        "tracking_quality": {
+          "const": "NOT_ASSESSED",
+          "default": "NOT_ASSESSED",
+          "title": "Tracking Quality",
+          "type": "string"
+        }
+      },
+      "required": [
+        "category",
+        "state",
+        "has_mask",
+        "mask_coverage",
+        "mask_full_protected_pixels"
+      ],
+      "title": "ProtectionEntrySchema",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "entries": {
+      "additionalProperties": {
+        "$ref": "#/$defs/ProtectionEntrySchema"
+      },
+      "title": "Entries",
+      "type": "object"
+    },
+    "tracking_quality": {
+      "const": "NOT_ASSESSED",
+      "default": "NOT_ASSESSED",
+      "title": "Tracking Quality",
+      "type": "string"
+    },
+    "tracking_note": {
+      "title": "Tracking Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "entries",
+    "tracking_note"
+  ],
+  "title": "ProtectionBundleSchema",
+  "type": "object"
+}

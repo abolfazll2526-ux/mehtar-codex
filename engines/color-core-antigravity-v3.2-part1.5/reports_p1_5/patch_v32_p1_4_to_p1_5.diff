@@ -1,0 +1,114 @@
+diff --git a/mehtar_ch3_v32_p1_3_core.py b/mehtar_ch3_v32_p1_3_core.py
+index 4dab7a1..fbd7a7d 100644
+--- a/mehtar_ch3_v32_p1_3_core.py
++++ b/mehtar_ch3_v32_p1_3_core.py
+@@ -1,8 +1,10 @@
+ """
+-MEHTAR Color Core — Chapter 3 v3.2-part1.4 (Targeted Audit Patch over v3.2-part1.3)
++MEHTAR Color Core — Chapter 3 v3.2-part1.5 (ColorBuffer Adapter Bridge + 80% Actual-Skin-EV Cap Audit Fix)
+ Execution Status: PATCHED_PENDING_EXECUTION (verify via pytest logs & status JSON)
+ Chapter 2 OKLab / PyOpenColorIO Integration: WIRED_TO_REAL_MEHTAR_COLOR_MODULES
+-ColorBuffer Schema Integration (Ch3 v0.1.0 vs mehtar_color v1.1.0): SEPARATE_SCHEMA_DOCUMENTED
++ColorBuffer Schema Integration (Ch3 v0.1.0 <-> mehtar_color v1.1.0): EXPLICIT_BRIDGE_ADAPTER (ch3_colorbuffer_bridge.py)
++Combined Key/Fill EV Global Bounds: [-0.50, +0.60] EV (explicitly separate from 80% adjacent-skin feature cap)
++80% Cap Reference: w_p-weighted mean of ACTUAL APPLIED adjacent pure-skin EV (ev_cand = face_a * ev_raw), NOT raw ev_raw
+ Deployment Security Posture: SECURITY_DEPLOYMENT_NOT_ASSESSED
+ Real-Data Calibration / Signing Service / Real Footage: NOT_ASSESSED
+ """
+@@ -2000,10 +2002,11 @@ def _execute_key_fill_core(buf: ColorBuffer,
+     y_lin = _ap1_luma(buf.data)
+     y_base = fast_guided_filter_unclamped(np.log2(np.maximum(y_lin, 1e-4) + 1e-4).astype(np.float32), y_lin, 7, 1e-2)
+     w_sh = (1.0 - _smoothstep(fsl, fsh, y_base)) * _smoothstep(fsf, fsf + 0.008, y_base)
+-    # اصلاح v3.2-part1.4: اعمال سقف ترکیبی Key+Fill تا از جهش 0.5+0.6=1.1 EV روی پیکسل‌های سایه‌روشن جلوگیری شود
++    # سقف سراسری ترکیبی Key+Fill در [-0.50, +0.60] EV (مستقل از سقف نسبی ۸۰٪ چشم/لب نسبت به پوست واقعی مجاور)
+     ev_raw = np.clip(ek * w_dir + ef * w_sh, MIN_COMBINED_KEY_FILL_EV, MAX_COMBINED_KEY_FILL_EV).astype(np.float32)
+     ev_cand = (zone_a * ev_raw).astype(np.float32)
+     ev_final = ev_cand.copy()
++    ev_ref_diag = np.full((H, W), np.nan, dtype=np.float32)
+ 
+     covered_feat = np.zeros((H, W), dtype=np.bool_)
+     for sid in subject_ids:
+@@ -2015,13 +2018,15 @@ def _execute_key_fill_core(buf: ColorBuffer,
+         if not np.any(pure_skin):
+             raise UnsafeMaskOperationError(f"NO_ADJACENT_SKIN_REF_FOR_SUBJECT_{sid}")
+         w_p = np.where(pure_skin, face_a, 0.0).astype(np.float32)
+-        # اصلاح v3.2-part1.4: حذف وزن‌دهی دوباره w_p (پیش‌تر ev_p * w_p باعث توان دوم face_a^2 می‌شد)
+-        ev_p = np.where(pure_skin, face_a * ev_raw, 0.0).astype(np.float32)
+-        num = cv2.GaussianBlur(ev_p, (0, 0), sigmaX=sig)
++        # اصلاح v3.2-part1.5: مرجع قراردادی سقف ۸۰٪ برابر میانگین وزن‌دار (با وزن w_p = face_a) از EV *واقعی اعمال‌شده*
++        # به پوست مجاور (ev_applied_skin = ev_cand = face_a * ev_raw) است، نه میدان نور خام پیش از ماسک (ev_raw).
++        # در v3.2-part1.4 حذف ضریب w_p خطای ۱۴۵٫۴۵٪ روی پوست نیمه‌شفاف (face_a=0.55) ایجاد کرده بود.
++        ev_applied_skin = np.where(pure_skin, ev_cand, 0.0).astype(np.float32)
++        num = cv2.GaussianBlur(w_p * ev_applied_skin, (0, 0), sigmaX=sig)
+         den = cv2.GaussianBlur(w_p, (0, 0), sigmaX=sig)
+         weak = sub_feat & (den < mss)
+         if np.any(weak):
+-            num = np.where(weak, cv2.GaussianBlur(ev_p, (0, 0), sigmaX=sig * 2.5), num)
++            num = np.where(weak, cv2.GaussianBlur(w_p * ev_applied_skin, (0, 0), sigmaX=sig * 2.5), num)
+             den = np.where(weak, cv2.GaussianBlur(w_p, (0, 0), sigmaX=sig * 2.5), den)
+         if np.any(sub_feat & (den < mss)):
+             raise UnsafeMaskOperationError(f"INSUFFICIENT_SKIN_REF_SUPPORT_FOR_SUBJECT_{sid}")
+@@ -2029,6 +2034,7 @@ def _execute_key_fill_core(buf: ColorBuffer,
+         ev_ref = (num / np.maximum(den, 1e-8)).astype(np.float32)
+         ev_sub = compute_exact_feature_cap_ev(ev_cand, ev_ref, feat_a, policy.eyes_lips_lighting_cap)
+         ev_final = np.where(sub_mask, ev_sub, ev_final).astype(np.float32)
++        ev_ref_diag = np.where(sub_mask, ev_ref, ev_ref_diag).astype(np.float32)
+         covered_feat |= sub_feat
+ 
+     # ناوردای ایمنی نهایی: هیچ پیکسل ویژگی بدون عبور از سقف باقی نماند
+@@ -2041,10 +2047,20 @@ def _execute_key_fill_core(buf: ColorBuffer,
+ 
+     elig = BufferEligibility.PRODUCTION_ELIGIBLE if require_production else BufferEligibility.DIAGNOSTIC_ONLY_NOT_FOR_PRODUCTION
+     out_buf = buf.derive(
+-        out_data, ColorTransformKind.IN_PLACE_GRADE, f"KEY_FILL_V32P1_4(lock={light_lock_status})",
++        out_data, ColorTransformKind.IN_PLACE_GRADE, f"KEY_FILL_V32P1_5(lock={light_lock_status})",
+         execution_mode=ColorTransformExecutionMode.IN_PLACE_CORE, new_eligibility=elig,
+     )
+-    return out_buf, {"light_lock_status": light_lock_status, "ev_map": ev_final, "snapshot": snap, "hc_cal": hc_cal}
++    return out_buf, {
++        "light_lock_status": light_lock_status,
++        "ev_map": ev_final,
++        "ev_raw_map": ev_raw,
++        "ev_cand_map": ev_cand,
++        "ev_ref_map": ev_ref_diag,
++        "ev_ref_definition": "w_p_weighted_mean_of_actual_applied_adjacent_skin_ev",
++        "combined_ev_bounds": (MIN_COMBINED_KEY_FILL_EV, MAX_COMBINED_KEY_FILL_EV),
++        "snapshot": snap,
++        "hc_cal": hc_cal,
++    }
+ 
+ 
+ @runtime_checkable
+@@ -2129,7 +2145,7 @@ def _execute_retouch_core(buf: ColorBuffer,
+         buf.display_spec,
+     )
+     out_raw = np.where(((~lock) & (eff > 1e-6))[..., None], rgb_raw, buf.data).astype(np.float32)
+-    out_buf = buf.derive(out_raw, ColorTransformKind.IN_PLACE_GRADE, "SKIN_RETOUCH_V32P1_4", new_eligibility=elig)
++    out_buf = buf.derive(out_raw, ColorTransformKind.IN_PLACE_GRADE, "SKIN_RETOUCH_V32P1_5", new_eligibility=elig)
+     return out_buf, {"snapshot": snap, "hc_cal": hc_cal}
+ 
+ 
+diff --git a/tests/test_ch3_v32_p1_4_violations.py b/tests/test_ch3_v32_p1_4_violations.py
+index 891585d..62200be 100644
+--- a/tests/test_ch3_v32_p1_4_violations.py
++++ b/tests/test_ch3_v32_p1_4_violations.py
+@@ -744,9 +744,16 @@ def test_p14_combined_key_fill_cap_feathered_ref_glasses_product_hardclip_and_li
+     assert np.array_equal(out_buf.data[product > 0.0], buf.data[product > 0.0])
+     assert np.array_equal(out_buf.data[hc_mask], buf.data[hc_mask])
+ 
+-    # Feathered Face 2 (face_a=0.55): without double-weighting bug, ev_ref = 0.50 (NOT 0.275!),
+-    # so eye cap bound is 0.80 * 0.50 = 0.40 EV (and with zone_a=1 on eyes, ev_cand=0.50 -> exact 0.40 EV).
+-    assert np.allclose(ev_map[30:44, 94:108], 0.40, atol=1e-4)
++    # Feathered Face 2 (face_a=0.55): v3.2-part1.4 mistakenly used unmasked ev_raw=0.50 giving 0.40 EV (145.45% of actual skin 0.275 EV!).
++    # Corrected v3.2-part1.5 contract: reference is actual applied adjacent skin EV (0.55 * 0.50 = 0.275 EV), so eye <= 0.80 * 0.275 = 0.22 EV.
++    y_in = 0.2722287 * buf.data[..., 0] + 0.6740818 * buf.data[..., 1] + 0.0536895 * buf.data[..., 2]
++    y_out = 0.2722287 * out_buf.data[..., 0] + 0.6740818 * out_buf.data[..., 1] + 0.0536895 * out_buf.data[..., 2]
++    actual_ev = np.log2(y_out / y_in)
++    skin2_ev = float(np.mean(actual_ev[18:26, 86:116]))
++    eye2_ev = float(np.mean(actual_ev[30:44, 94:108]))
++    assert np.isclose(skin2_ev, 0.275, atol=1e-4)
++    assert np.isclose(eye2_ev, 0.22, atol=1e-4)
++    assert eye2_ev / skin2_ev <= 0.80 + 1e-4
+ 
+     # Non-unit normal map rejected
+     bad_norm = np.zeros((H, W, 3), np.float32)

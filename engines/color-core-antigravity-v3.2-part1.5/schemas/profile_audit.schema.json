@@ -1,0 +1,120 @@
+{
+  "properties": {
+    "source_path": {
+      "title": "Source Path",
+      "type": "string"
+    },
+    "source_sha256_before": {
+      "title": "Source Sha256 Before",
+      "type": "string"
+    },
+    "source_sha256_after": {
+      "title": "Source Sha256 After",
+      "type": "string"
+    },
+    "input_unmodified": {
+      "title": "Input Unmodified",
+      "type": "boolean"
+    },
+    "profile_category": {
+      "enum": [
+        "LOG",
+        "RAW",
+        "HLG",
+        "SDR",
+        "SCENE_LINEAR",
+        "UNKNOWN"
+      ],
+      "title": "Profile Category",
+      "type": "string"
+    },
+    "detected_profile_name": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Detected Profile Name"
+    },
+    "pipeline_path": {
+      "enum": [
+        "SCENE_REFERRED",
+        "SAFE_SDR",
+        "BLOCKED_UNKNOWN"
+      ],
+      "title": "Pipeline Path",
+      "type": "string"
+    },
+    "encoding_range": {
+      "title": "Encoding Range",
+      "type": "string"
+    },
+    "range_contract": {
+      "additionalProperties": true,
+      "title": "Range Contract",
+      "type": "object"
+    },
+    "tag_cue": {
+      "title": "Tag Cue",
+      "type": "string"
+    },
+    "filename_cue": {
+      "title": "Filename Cue",
+      "type": "string"
+    },
+    "histogram_cue": {
+      "anyOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Histogram Cue"
+    },
+    "advisories": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Advisories",
+      "type": "array"
+    },
+    "destructive_transform_allowed": {
+      "title": "Destructive Transform Allowed",
+      "type": "boolean"
+    },
+    "inverse_odt_allowed": {
+      "title": "Inverse Odt Allowed",
+      "type": "boolean"
+    },
+    "confidence_note": {
+      "title": "Confidence Note",
+      "type": "string"
+    }
+  },
+  "required": [
+    "source_path",
+    "source_sha256_before",
+    "source_sha256_after",
+    "input_unmodified",
+    "profile_category",
+    "detected_profile_name",
+    "pipeline_path",
+    "encoding_range",
+    "range_contract",
+    "tag_cue",
+    "filename_cue",
+    "histogram_cue",
+    "advisories",
+    "destructive_transform_allowed",
+    "inverse_odt_allowed",
+    "confidence_note"
+  ],
+  "title": "ProfileAuditSchema",
+  "type": "object"
+}

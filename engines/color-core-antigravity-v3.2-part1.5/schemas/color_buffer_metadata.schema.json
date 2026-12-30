@@ -1,0 +1,277 @@
+{
+  "$defs": {
+    "FrameTimingSchema": {
+      "properties": {
+        "source_path": {
+          "title": "Source Path",
+          "type": "string"
+        },
+        "source_sha256": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Source Sha256"
+        },
+        "frame_index": {
+          "title": "Frame Index",
+          "type": "integer"
+        },
+        "pts": {
+          "anyOf": [
+            {
+              "type": "integer"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pts"
+        },
+        "pts_time_sec": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Pts Time Sec"
+        },
+        "time_base": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Time Base"
+        },
+        "fps": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fps"
+        },
+        "fps_float": {
+          "anyOf": [
+            {
+              "type": "number"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "title": "Fps Float"
+        },
+        "width": {
+          "title": "Width",
+          "type": "integer"
+        },
+        "height": {
+          "title": "Height",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "source_path",
+        "source_sha256",
+        "frame_index",
+        "pts",
+        "pts_time_sec",
+        "time_base",
+        "fps",
+        "fps_float",
+        "width",
+        "height"
+      ],
+      "title": "FrameTimingSchema",
+      "type": "object"
+    },
+    "TransformFlagsSchema": {
+      "properties": {
+        "idt_applied": {
+          "title": "Idt Applied",
+          "type": "boolean"
+        },
+        "odt_applied": {
+          "title": "Odt Applied",
+          "type": "boolean"
+        },
+        "linearized": {
+          "title": "Linearized",
+          "type": "boolean"
+        },
+        "rgc_applied": {
+          "title": "Rgc Applied",
+          "type": "boolean"
+        },
+        "rgc_mode": {
+          "anyOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "null"
+            }
+          ],
+          "default": null,
+          "title": "Rgc Mode"
+        },
+        "black_offset_normalized": {
+          "title": "Black Offset Normalized",
+          "type": "boolean"
+        },
+        "inverse_odt_applied": {
+          "title": "Inverse Odt Applied",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "idt_applied",
+        "odt_applied",
+        "linearized",
+        "rgc_applied",
+        "black_offset_normalized",
+        "inverse_odt_applied"
+      ],
+      "title": "TransformFlagsSchema",
+      "type": "object"
+    }
+  },
+  "properties": {
+    "engine": {
+      "title": "Engine",
+      "type": "string"
+    },
+    "engine_version": {
+      "title": "Engine Version",
+      "type": "string"
+    },
+    "color_space": {
+      "title": "Color Space",
+      "type": "string"
+    },
+    "primaries": {
+      "title": "Primaries",
+      "type": "string"
+    },
+    "transfer_function": {
+      "title": "Transfer Function",
+      "type": "string"
+    },
+    "encoding_range": {
+      "enum": [
+        "full",
+        "limited",
+        "scene_unbounded",
+        "display_0_1",
+        "raw_code",
+        "unknown"
+      ],
+      "title": "Encoding Range",
+      "type": "string"
+    },
+    "bit_depth": {
+      "title": "Bit Depth",
+      "type": "string"
+    },
+    "scene_display_state": {
+      "enum": [
+        "SCENE_REFERRED",
+        "DISPLAY_REFERRED",
+        "PERCEPTUAL",
+        "UNKNOWN"
+      ],
+      "title": "Scene Display State",
+      "type": "string"
+    },
+    "transform_version": {
+      "title": "Transform Version",
+      "type": "string"
+    },
+    "profile_category": {
+      "enum": [
+        "LOG",
+        "RAW",
+        "HLG",
+        "SDR",
+        "SCENE_LINEAR",
+        "UNKNOWN"
+      ],
+      "title": "Profile Category",
+      "type": "string"
+    },
+    "pipeline_path": {
+      "enum": [
+        "SCENE_REFERRED",
+        "SAFE_SDR",
+        "BLOCKED_UNKNOWN"
+      ],
+      "title": "Pipeline Path",
+      "type": "string"
+    },
+    "raw_encoding_ceiling": {
+      "anyOf": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "null"
+        }
+      ],
+      "title": "Raw Encoding Ceiling"
+    },
+    "flags": {
+      "$ref": "#/$defs/TransformFlagsSchema"
+    },
+    "timing": {
+      "$ref": "#/$defs/FrameTimingSchema"
+    },
+    "operation_history": {
+      "items": {
+        "additionalProperties": true,
+        "type": "object"
+      },
+      "title": "Operation History",
+      "type": "array"
+    },
+    "metadata_extra": {
+      "additionalProperties": true,
+      "title": "Metadata Extra",
+      "type": "object"
+    }
+  },
+  "required": [
+    "engine",
+    "engine_version",
+    "color_space",
+    "primaries",
+    "transfer_function",
+    "encoding_range",
+    "bit_depth",
+    "scene_display_state",
+    "transform_version",
+    "profile_category",
+    "pipeline_path",
+    "raw_encoding_ceiling",
+    "flags",
+    "timing",
+    "operation_history",
+    "metadata_extra"
+  ],
+  "title": "ColorBufferMetadataSchema",
+  "type": "object"
+}
