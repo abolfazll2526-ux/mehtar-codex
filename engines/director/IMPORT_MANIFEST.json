@@ -1,0 +1,265 @@
+{
+  "source_archive": "director.zip",
+  "source_archive_sha256": "20fc90e8c3038ff76f12a808c00d7f034c87306b7b743514d398673498de8ac5",
+  "archive_crc": "verified",
+  "imported_file_count": 51,
+  "excluded_archive_file_count": 185,
+  "files": [
+    {
+      "path": ".gitignore",
+      "sha256": "622fd3d57a3953be480059d31ded9cab0024cd4d32605072cd02e1564718245e",
+      "bytes": 66
+    },
+    {
+      "path": "PHASE1_REPORT_FA.md",
+      "sha256": "22bdc09f4bec86bcdf94666ed21d774e926d16f3492a147ad5de41b7c7c3e0ba",
+      "bytes": 6271
+    },
+    {
+      "path": "PHASE21_REPORT_FA.md",
+      "sha256": "9c7a3ad216cefe15ff4a3de278e49282e8efe8ccbdd69a29351d7be857b9d38c",
+      "bytes": 5020
+    },
+    {
+      "path": "PHASE2_REPORT_FA.md",
+      "sha256": "b7409db50a237aa6197fad11241177e68d938532b5149cfe36d9169566a66b13",
+      "bytes": 5660
+    },
+    {
+      "path": "README.fa.md",
+      "sha256": "0cdeb4a8c968cd6fa5a9228e04254d568124d781133744afddf1b541514b7937",
+      "bytes": 2456
+    },
+    {
+      "path": "config/lexicon.json",
+      "sha256": "9b49ccd31a6cfbfdfa533d50fc6e27aeca92ba33a417eb593eb8878d4434a191",
+      "bytes": 655
+    },
+    {
+      "path": "config/shin.json",
+      "sha256": "098358fd88af283aba1255f24b4af935ab0f54b90ecd3cb8e01774db8fc04e3e",
+      "bytes": 854
+    },
+    {
+      "path": "config/tool_registry.yaml",
+      "sha256": "496aa06df9381a013c41c687667048c82000abd4561b96e4c26eb87bb500f8ae",
+      "bytes": 4490
+    },
+    {
+      "path": "docs/EVIDENCE-CONTRACT.md",
+      "sha256": "004860657dc62a62c34b9d406bd4d5f0ddfe1e61be4fae776e4fa9c6ea0e5662",
+      "bytes": 2132
+    },
+    {
+      "path": "docs/README-phase2.md",
+      "sha256": "0a43b16fb14ddca05042bfb8b69d9bd9e34a4eacf4102628481ba54258d5aeb9",
+      "bytes": 2379
+    },
+    {
+      "path": "docs/README_phase1.md",
+      "sha256": "445887acf433a5b2ea17cb94ffda52470fc02971d0fdcbb2d74b906c8c8678f5",
+      "bytes": 4929
+    },
+    {
+      "path": "docs/browser21.py",
+      "sha256": "1a77b2f3291ff1c80ec8600bde8b7e54d69b762aac99f2faa02f920a066d82fb",
+      "bytes": 1381
+    },
+    {
+      "path": "docs/build21.py",
+      "sha256": "bdb7979dca4acec312289f608405eb5e8411b86cae313b677f1ef9e21be09ed4",
+      "bytes": 1387
+    },
+    {
+      "path": "docs/check_cli.sh",
+      "sha256": "bd2eb5592bc5fa41cf9c2dedc1676090877f5a77ea75001fa49dce553d4d877f",
+      "bytes": 400
+    },
+    {
+      "path": "docs/check_source.py",
+      "sha256": "825ef4ac5f56ff6a152ae31dd18572bd7a56197f02095d3f9475df954e551555",
+      "bytes": 1930
+    },
+    {
+      "path": "docs/registry.py",
+      "sha256": "0f44f3042d5dc96801263c013698ec8d7fef756d2bbd08f574fcfc82fa7a70c8",
+      "bytes": 1060
+    },
+    {
+      "path": "docs/registry2.py",
+      "sha256": "f53ee5da011eca2be5949bb6813dfbfccdf56969adeb5ff1d9d0795aa2fa6aa1",
+      "bytes": 1287
+    },
+    {
+      "path": "docs/run_tests.py",
+      "sha256": "c45062a07629874077b556873152c796741988735be57c4d48f32748e6d82105",
+      "bytes": 926
+    },
+    {
+      "path": "docs/schema_build.py",
+      "sha256": "5a0a5f4cb5f348bb2eef58dd967faff978cbab296c2d4117842f5ef0dc9337eb",
+      "bytes": 1555
+    },
+    {
+      "path": "docs/training.py",
+      "sha256": "e35ce92e139037975bd2997aed92d7d51d54c75d73d84f942a2277563140aa15",
+      "bytes": 793
+    },
+    {
+      "path": "docs/workbench.html",
+      "sha256": "8d8cd2ebc477d79d2c3917f5901581fbf84c835cd2a0ccd8c5dbdbfa25793007",
+      "bytes": 8277
+    },
+    {
+      "path": "phase2/model_registry.json",
+      "sha256": "96828602d6c18a65b883fba34ca8e55558b61064830c548f5e6e9b4cba2a0723",
+      "bytes": 3899
+    },
+    {
+      "path": "phase21/config.json",
+      "sha256": "4d2db7775288aaee72d2f4b6506e290651c8b21311aeab8dbce5ff116192871d",
+      "bytes": 2244
+    },
+    {
+      "path": "phase21/preprocessor_config.json",
+      "sha256": "60ca5a31e13f69ee2fbf147504c8676db5f6398fd7a6b12294341dff838edfcf",
+      "bytes": 214
+    },
+    {
+      "path": "phase21/vocab.json",
+      "sha256": "90ce6ca4abc6a32a9f9e876418736d0c670b4cbb3d3987a9716fac17c9f3f2d0",
+      "bytes": 793
+    },
+    {
+      "path": "pyproject.toml",
+      "sha256": "1fbb04c64856bdf1cd74a9750e43bbed333938dc4cc19ae238ad562b75383df8",
+      "bytes": 310
+    },
+    {
+      "path": "requirements-phase0.lock",
+      "sha256": "8c1cdf5d1c2663f5fc40dce7fd802c560c08921bcf1e9ce4109801dbc7344e02",
+      "bytes": 255
+    },
+    {
+      "path": "requirements-phase1.lock",
+      "sha256": "8c1cdf5d1c2663f5fc40dce7fd802c560c08921bcf1e9ce4109801dbc7344e02",
+      "bytes": 255
+    },
+    {
+      "path": "requirements-phase2.lock",
+      "sha256": "894311109cad4a92a715baa0fc92c7167940f15aba1a07a1ddd26a4a6b71d26f",
+      "bytes": 780
+    },
+    {
+      "path": "requirements-phase21.lock",
+      "sha256": "894311109cad4a92a715baa0fc92c7167940f15aba1a07a1ddd26a4a6b71d26f",
+      "bytes": 780
+    },
+    {
+      "path": "schemas/input_manifest.schema.json",
+      "sha256": "b6608ea9ff8c8aa12ebea733fe4f048d9c618d9db861b42a105b092423007688",
+      "bytes": 2988
+    },
+    {
+      "path": "schemas/phase_status.schema.json",
+      "sha256": "ba389a5c9172fac87febccf84ed9c613cbabf4e4e9224c0591005b0147e3656d",
+      "bytes": 1266
+    },
+    {
+      "path": "src/mehtar/__init__.py",
+      "sha256": "e1c79e0d33ec70ad3766533959e399578b39e6efda1966cee0f392a48c79d23c",
+      "bytes": 34
+    },
+    {
+      "path": "src/mehtar/acoustic.py",
+      "sha256": "75db578760a0f4c7e26448e661a4a449cfad5542d4368362a98ca0267f972d65",
+      "bytes": 1535
+    },
+    {
+      "path": "src/mehtar/align.py",
+      "sha256": "315d9293c92033b2a31cb2fdaf0acf2bca54e6ab89c79edb894133843c6cec9f",
+      "bytes": 4479
+    },
+    {
+      "path": "src/mehtar/cli.py",
+      "sha256": "cc7910fab9aa46900e51558c67cbe55ddbf8e675409126e8fa19a30e3ee4dfbb",
+      "bytes": 2001
+    },
+    {
+      "path": "src/mehtar/contracts.py",
+      "sha256": "f91b419be75d6345a4ace3837b948854397d58eff3165fdf76f04474501b3d67",
+      "bytes": 1265
+    },
+    {
+      "path": "src/mehtar/ingest.py",
+      "sha256": "a477a74f8c52011967f93a62b36fba6d97a8929fbdf19d606ebcec48dc0415b4",
+      "bytes": 10482
+    },
+    {
+      "path": "src/mehtar/input_manifest.schema.json",
+      "sha256": "b6608ea9ff8c8aa12ebea733fe4f048d9c618d9db861b42a105b092423007688",
+      "bytes": 2988
+    },
+    {
+      "path": "src/mehtar/manifest.py",
+      "sha256": "f10a23a4d3fb805c03827d28d5c62bf0438abb1a339b787d39cc04990da5ae1f",
+      "bytes": 3179
+    },
+    {
+      "path": "src/mehtar/phase_status.schema.json",
+      "sha256": "ba389a5c9172fac87febccf84ed9c613cbabf4e4e9224c0591005b0147e3656d",
+      "bytes": 1266
+    },
+    {
+      "path": "src/mehtar/preflight.py",
+      "sha256": "746778149ca83d0cf65bcfe18f0838b768dd2d4cf7c45fa780fba6d949659404",
+      "bytes": 1497
+    },
+    {
+      "path": "src/mehtar/review.py",
+      "sha256": "23674a23e236daf9606d13f19562a69ff17adf4b2a2c1a39e01ff10f6fc40c67",
+      "bytes": 6241
+    },
+    {
+      "path": "src/mehtar/shin.json",
+      "sha256": "098358fd88af283aba1255f24b4af935ab0f54b90ecd3cb8e01774db8fc04e3e",
+      "bytes": 854
+    },
+    {
+      "path": "src/mehtar/speech.py",
+      "sha256": "10a559ed2e84759f132804395b39e09e7b5b389d767c2d504c4372befc0af94d",
+      "bytes": 4374
+    },
+    {
+      "path": "src/mehtar/state.py",
+      "sha256": "9437bb00c6b839b7b8e001bf990cc582aa4157ee72275393a8e52efbb772aee4",
+      "bytes": 982
+    },
+    {
+      "path": "src/mehtar/verify_ingest.py",
+      "sha256": "c845dc265d31edbad948623a3745c5a951c636f2c1ede29557fbe42f2735a7f6",
+      "bytes": 4056
+    },
+    {
+      "path": "tests/test_align.py",
+      "sha256": "27437a286eeaf48fe78fe90a26375d0986d2362beaaa1eca4005de4687093025",
+      "bytes": 1981
+    },
+    {
+      "path": "tests/test_ingest.py",
+      "sha256": "80c404ad4da8350594dab27f25a4f3e39e37c6fa913481cd82321bcb3903ad90",
+      "bytes": 4211
+    },
+    {
+      "path": "tests/test_phase0.py",
+      "sha256": "5d26f193d6dc5f100f8da2f74ef21486e4a45bf73f73ea6bb8ed0f648e4b328f",
+      "bytes": 5404
+    },
+    {
+      "path": "tests/test_speech.py",
+      "sha256": "c8f179a027fb341f6d87935a3a97e266d207c669ed4bc96ecdc833658d8aff34",
+      "bytes": 2214
+    }
+  ],
+  "status": "SOURCE_ONLY_IMPORTED; runtime not independently reassessed; evidence, raw media and model weights remain in original archive"
+}

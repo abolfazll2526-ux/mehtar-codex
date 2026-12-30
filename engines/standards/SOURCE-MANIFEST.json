@@ -1,0 +1,89 @@
+{
+  "original_engine": {
+    "status": "UNAVAILABLE",
+    "file": "mehtar-rush-engine-phase0-7-v0.7.0.zip",
+    "reported_sha256": "bc3a4350d6759e6870416432dd3f5ed596f1b02a2ed3bf4a083873676a876c7f",
+    "reported_bytes": 142133433,
+    "search": "Drive exact name and Library title no matches; owner reported missing"
+  },
+  "sources": [
+    {
+      "path": "01-Historical-Reports/phase-00-01.md",
+      "message_id": "Sentinel_5d4c3941118c8191b4e2bb1380b738cc",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "06be0673a8b73ff04235f14f6dc39afeb34eba18515ea5cf61fc323e41131eea",
+      "bytes": 7197
+    },
+    {
+      "path": "01-Historical-Reports/phase-02.md",
+      "message_id": "Sentinel_c1eb2da4538c8191927f6ac4b7ce52e3",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "5154c3d848a152e5374c46c0264d40646758720203d41b40e84bf218b1ed55cb",
+      "bytes": 7651
+    },
+    {
+      "path": "01-Historical-Reports/phase-03.md",
+      "message_id": "Sentinel_2266d149888c81919be227fcbb958b0b",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "abce0d056b5284e9c54dda87a166fad230605c2e6fa2480160bae56f5a72c7a6",
+      "bytes": 7111
+    },
+    {
+      "path": "01-Historical-Reports/phase-04.md",
+      "message_id": "Sentinel_62824aec44688191ade2b746c9ad3774",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "7706613c7701b584cebbaa2b394b89afb624a56f4b5828b4bd9b1f1a911e0ea4",
+      "bytes": 6233
+    },
+    {
+      "path": "01-Historical-Reports/phase-05.md",
+      "message_id": "Sentinel_6e2a4eec10908191b28852fa31429ab2",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "198bef3c711b5d198d8507537d8768210ecab1cdab1373fa34833cf7f92c5255",
+      "bytes": 6785
+    },
+    {
+      "path": "01-Historical-Reports/phase-06.md",
+      "message_id": "Sentinel_7f0d402baa0c819188a110361d634862",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "0b15d4abcb7ac246bb838cfdd641cc11f8fdadaccf69a3d3bf14911e66a702b7",
+      "bytes": 6259
+    },
+    {
+      "path": "01-Historical-Reports/phase-07.md",
+      "message_id": "Sentinel_7c912f266e248191b08e8ecc56f1275b",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "e19bb9203077e937f12608e6cf1a341be7e10db778180a745c1718ed094a2fff",
+      "bytes": 6963
+    },
+    {
+      "path": "01-Historical-Reports/phase-08-16-original-roadmap.md",
+      "message_id": "Sentinel_d77f50c302fc81919db2d234d200b024",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "6ba05545e7eb72caa5e6217afe6d21426e8faeef3a19a44f20a6c77cc26ca437",
+      "bytes": 3685
+    },
+    {
+      "path": "01-Historical-Reports/phase-02.1.md",
+      "message_id": "Sentinel_ec0aadcd75f881918c0725303334ba1a",
+      "kind": "HISTORICAL_REPORT",
+      "verified_sha256": "ffd4cf337c0650956a273b0c8162eb27bd0e495306836790957bfcf95107489f",
+      "bytes": 8126
+    },
+    {
+      "path": "02-Standard/MEHTAR-Standard-v1.0.zip",
+      "kind": "ACTUAL_ORIGINAL_STANDARD",
+      "drive_file_id": "1iKNCT0g5P9OCxFf7PUPhwY_AeMXDNxjv",
+      "expected_sha256": "57fb5a747ce43ae38fc8c2c8eab6c2b0f11f4be891005d8716864c24a1fbb721",
+      "verified_sha256": "57fb5a747ce43ae38fc8c2c8eab6c2b0f11f4be891005d8716864c24a1fbb721",
+      "bytes": 1400480
+    }
+  ],
+  "generated_documents": [
+    "README-FA.md",
+    "ROADMAP-FA.md",
+    "03-Prompts/ASTRA-PHASE0-BUILD-FA.md",
+    "04-Contracts/EVIDENCE-CONTRACT.md",
+    "04-Contracts/roadmap.json"
+  ]
+}

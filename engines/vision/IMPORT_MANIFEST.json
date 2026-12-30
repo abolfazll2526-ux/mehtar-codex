@@ -1,0 +1,50 @@
+{
+  "source_archive": "MEHTAR-Vision-CPU-0.2.zip",
+  "source_archive_sha256": "d78839aa7afc6ad2dff0da05475f8b3460f06bb6d47357d92281282b87a85c5a",
+  "archive_crc": "verified",
+  "imported_file_count": 8,
+  "excluded_archive_file_count": 5,
+  "files": [
+    {
+      "path": "START.md",
+      "sha256": "1564e8b23a85846d23db5d732eba88210d84dd97c2a204067fe91740b3093e07",
+      "bytes": 4835
+    },
+    {
+      "path": "layer.py",
+      "sha256": "b708a094028e459023bd50f7705b8d2719d27cd585c88310a0236c9963fb32a8",
+      "bytes": 1031
+    },
+    {
+      "path": "replay/precision_tracking.py",
+      "sha256": "f5db35708eeac75c0a5fdf41f24d14235615da886bd37f9b73ab05691289552a",
+      "bytes": 11726
+    },
+    {
+      "path": "replay/roto.py",
+      "sha256": "673859595c9532997e9bccafbdb68fe81bc5c4e43ebe19f399be6b21597a362f",
+      "bytes": 6024
+    },
+    {
+      "path": "replay/source_model_SHA256.txt",
+      "sha256": "cbd20f878ff7fbf1b00e00994add3b42f893a3b56f45f4cc6cd6697ca48ff3b0",
+      "bytes": 168
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "9bab010cc98ae4f23779663266001e337b14aca48767cbb445ba3c16c12130f3",
+      "bytes": 54
+    },
+    {
+      "path": "run.py",
+      "sha256": "28e3ccdf97dd3d99dae9790013e82bd4c10d637e972add92cf429cf4a4c367f8",
+      "bytes": 1086
+    },
+    {
+      "path": "vision.py",
+      "sha256": "b342dd0981fe8708e346e2a6032fa71f318cb1cac2c97bdb089622df4ac6f2b5",
+      "bytes": 3722
+    }
+  ],
+  "status": "SOURCE_ONLY_IMPORTED; runtime not independently reassessed; evidence, raw media and model weights remain in original archive"
+}

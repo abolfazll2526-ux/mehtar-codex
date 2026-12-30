@@ -1,0 +1,150 @@
+{
+  "scope": "phase0",
+  "verification": "local versions & metadata only; remote availability NOT_ASSESSED",
+  "tools": {
+    "Python": {
+      "version": "3.12.16",
+      "official_url": "https://www.python.org/",
+      "license": "PSF-2.0",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "ffmpeg": {
+      "version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+      "official_url": "https://ffmpeg.org/ffmpeg.html",
+      "license": "GPL-2.0-or-later",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "ffprobe": {
+      "version": "ffprobe version 7.1.6-0+deb13u1 Copyright (c) 2007-2026 the FFmpeg developers",
+      "official_url": "https://ffmpeg.org/ffprobe.html",
+      "license": "GPL-2.0-or-later",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "git": {
+      "version": "git version 2.56.1",
+      "official_url": "https://git-scm.com/",
+      "license": "GPL-2.0-only",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "attrs": {
+      "version": "26.1.0",
+      "official_url": "https://pypi.org/project/attrs/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "iniconfig": {
+      "version": "2.3.1",
+      "official_url": "https://pypi.org/project/iniconfig/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "jsonschema": {
+      "version": "4.26.0",
+      "official_url": "https://pypi.org/project/jsonschema/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "jsonschema-specifications": {
+      "version": "2025.9.1",
+      "official_url": "https://pypi.org/project/jsonschema-specifications/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "packaging": {
+      "version": "26.4",
+      "official_url": "https://pypi.org/project/packaging/",
+      "license": "Apache-2.0 OR BSD-2-Clause",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "pip": {
+      "version": "26.3",
+      "official_url": "https://pypi.org/project/pip/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "pluggy": {
+      "version": "1.7.0",
+      "official_url": "https://pypi.org/project/pluggy/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "Pygments": {
+      "version": "2.21.1",
+      "official_url": "https://pypi.org/project/Pygments/",
+      "license": "BSD-2-Clause",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "pytest": {
+      "version": "9.2.0",
+      "official_url": "https://pypi.org/project/pytest/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "referencing": {
+      "version": "0.37.0",
+      "official_url": "https://pypi.org/project/referencing/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "rpds-py": {
+      "version": "2026.12.2",
+      "official_url": "https://pypi.org/project/rpds-py/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "setuptools": {
+      "version": "84.2.1",
+      "official_url": "https://pypi.org/project/setuptools/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "typing_extensions": {
+      "version": "4.16.0",
+      "official_url": "https://pypi.org/project/typing_extensions/",
+      "license": "PSF-2.0",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    },
+    "wheel": {
+      "version": "0.48.0",
+      "official_url": "https://pypi.org/project/wheel/",
+      "license": "MIT",
+      "requires_gpu": false,
+      "requires_token": false,
+      "access": "LOCAL_AVAILABLE"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+ "status":"SOURCE_RECOVERY_REQUIRED",
+ "originals_not_in_this_archive":[
+  {"name":"mehtar_color_core_v0.1.0.zip","reported_sha256":"9303fe1ac7e371cede8e8e7b57087b55d79d33c3dda93ce131ad8fc44ede19d7","reported_files":61,"status":"NOT_ACCESSIBLE_IN_THIS_SESSION"},
+  {"name":"mehtar_color_core_v1.1.0.zip","reported_sha256":"a9bcd8517de341bea5c75c93e76da9848ae99e07209af54f65702c0a6d55f447","reported_files":72,"status":"NOT_ACCESSIBLE_IN_THIS_SESSION"},
+  {"name":"mehtar_color_core_v32_p1_4.zip","reported_sha256":"86f2be77a4b7a73f30fee3f11e599d70014e8403cf4af049b574ee1042dd49a8","reported_files":118,"reported_bytes":377135,"status":"NOT_ACCESSIBLE_IN_THIS_SESSION"}
+ ],
+ "recovered":{"name":"MEHTAR-CH3-v3.2-part1.3-Gemini-source.zip","sha256":"689a9886295500f5bd8fbfbdc79d0838d212c68c26fc35e817403680f16c2524","files":2,"status":"ORIGINAL_HASH_VERIFIED_AST_OK_TEST_NOT_RUN"},
+ "next":"Recover v1.1.0 and 1.4, then execute 1.5 narrow audit; if unrecoverable rebuild in separately named branch."
+}

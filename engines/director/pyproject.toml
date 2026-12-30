@@ -1,0 +1,12 @@
+[build-system]
+requires=["setuptools==84.2.1","wheel==0.48.0"]
+build-backend="setuptools.build_meta"
+[project]
+name="MEHTAR-Rush-Rebuild"
+version="0.2.1rc0"
+requires-python=">=3.12"
+dependencies=["jsonschema==4.26.0"]
+[project.scripts]
+mehtar="mehtar.cli:main"
+[tool.setuptools.package-data]
+mehtar=["*.json"]

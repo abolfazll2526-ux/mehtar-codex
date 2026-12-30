@@ -1,0 +1,70 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "rebuild-0.2.1-rc0"
+    },
+    "phase": {
+      "const": 0
+    },
+    "scope": {
+      "enum": [
+        "SYNTHETIC_FIXTURE_ONLY",
+        "PROJECT_INPUTS"
+      ]
+    },
+    "status": {
+      "enum": [
+        "EXECUTED_PASS",
+        "BLOCKED"
+      ]
+    },
+    "core_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "manifest_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "run_id": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{32}$"
+    },
+    "applied": {
+      "const": false
+    },
+    "render_executed": {
+      "const": false
+    },
+    "phase1": {
+      "const": "NOT_ASSESSED"
+    },
+    "owner_approved": {
+      "const": false
+    },
+    "art": {
+      "const": "NOT_ASSESSED"
+    },
+    "employer_reference_is_criterion": {
+      "const": false
+    }
+  },
+  "required": [
+    "version",
+    "phase",
+    "scope",
+    "status",
+    "core_sha256",
+    "manifest_sha256",
+    "run_id",
+    "applied",
+    "render_executed",
+    "phase1",
+    "owner_approved",
+    "art",
+    "employer_reference_is_criterion"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

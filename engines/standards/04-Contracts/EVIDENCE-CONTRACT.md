@@ -1,0 +1,8 @@
+# قرارداد پیشنهادی فنی — نسخه بازسازی، نه schema تاریخی
+• کلید مشترک source_id، source_hash، stream PTS (عدد صحیح)، time_base (num/den)، fps rational، frame_index. وقت با Fraction از PTS × time_base؛ [start,end)، تطبیق 24/25fps با زمان واقعی، نه شماره فریم.
+• observation_id، model+version+settings، value/unit، confidence یا UNKNOWN، provenance، evidence_path و SHA، frame/PTS یا sample range، observed_vs_inferred، human_review_status. عدم مشاهده=NOT_ASSESSED نه صفر.
+• decision_id/beat_id، evidence_ids، conflicts، alternatives، rule_ids، uncertainty، rationale، applied=false تا اجرا؛ human_choice=UNKNOWN. اختلاف متن، لب‌خوانی نامعلوم، یا عدم شواهد مسدودکننده.
+• phase handoff: upstream_archive_sha256، immutable input manifest hash، schema/tool version، run ID، output hashes، raw logs، evidence kind و per-test status؛ owner approval قبل فاز بعد.
+• وضعیت: EXECUTED_PASS، EXECUTED_FAIL، IMPLEMENTED_UNTESTED، NOT_ASSESSED، BLOCKED؛ HISTORICAL_REPORT فقط REPORTED_EXECUTED_PASS؛ SYNTHETIC_FIXTURE_ONLY و REAL_USER_MEDIA جدا.
+• QC مستقل با 100 امتیاز: رنگ و نور 20، انیمیشن 20، تایپو 20، کامپوزیت/ترک/روتو 15، خلاقیت/روایت 15، صدا 10. حداقل 90 و حداقل 80 درصد هر دسته؛ غلط املایی/عدد، پوشش صورت، تغییر رنگ محصول، drift، لبه و هاله، ناپیوستگی یا صدای معیوب = رد قطعی؛ هر ایراد با تایم‌کد، فریم/صدای شاهد، علت و پیشنهاد. بعد اصلاح کل نسخه دوباره بررسی. بدون دیدن/شنیدن نمره نده. تایید آخر فقط ابوالفضل.
+• اصل استاندارد محفوظ، ولی اگر گزارش تاریخی با نظر جدید کاربر در تعارض است نظر جدید حاکم است. معیار نمونه تایید کارفرما نیست.

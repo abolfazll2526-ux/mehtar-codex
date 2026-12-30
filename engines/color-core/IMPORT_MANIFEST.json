@@ -1,0 +1,150 @@
+{
+  "source_archive": "MEHTAR-Color-Core-Rebuild.zip",
+  "source_archive_sha256": "5fb3fccc88e5cc3cc60e676db4cc5928549205d1ad5e46822d0d1101024db484",
+  "archive_crc": "verified",
+  "imported_file_count": 28,
+  "excluded_archive_file_count": 82,
+  "files": [
+    {
+      "path": "README-FA.md",
+      "sha256": "17261f20f42d3bc52435b8c48e623db5f1e9dd9b4f0e9a7705fa7d8cb974577c",
+      "bytes": 4665
+    },
+    {
+      "path": "REPORT-FA.md",
+      "sha256": "c97feffe55a3ca5d72622ceb7e16a07b53bf556e423b308a9191af7ddb23d08d",
+      "bytes": 10288
+    },
+    {
+      "path": "audit.py",
+      "sha256": "49f4532baf70e9919c67bbd9d15fc44d7f2c0c3bdcb90df424cbeaf0c29ee783",
+      "bytes": 2918
+    },
+    {
+      "path": "bench.py",
+      "sha256": "7a114082d04542eef528158eee977308d4d6d009b4eae66ea02d2fda0ea5b369",
+      "bytes": 1493
+    },
+    {
+      "path": "cli.py",
+      "sha256": "235e6e7d1ac35e77d96a0d69a64cb97531271d2149c47b29335eb4b7e7048253",
+      "bytes": 1380
+    },
+    {
+      "path": "core.py",
+      "sha256": "954c947561db1d6f714a20c2f68f1b7d5694ecd20639373129357255d4c99df6",
+      "bytes": 9396
+    },
+    {
+      "path": "dependencies.lock",
+      "sha256": "46386f63d7abf75a632a39197a53103146b6f3b95888524a173f5263d39cd599",
+      "bytes": 376
+    },
+    {
+      "path": "diagnose.py",
+      "sha256": "f31fd63e068b9ed78529bd9d5ed13e3b46e81741987e1820e00bf41078d51df7",
+      "bytes": 2478
+    },
+    {
+      "path": "evidence/config.ocio",
+      "sha256": "df4526820a4c3c45c587b7d41306d3e2b4eb81bf2a1b1c8580237dc29133bd22",
+      "bytes": 74397
+    },
+    {
+      "path": "licenses.json",
+      "sha256": "5e8079df5056a6ae94b0d092e36428e4f3a28287c0445973101ada3ea5584567",
+      "bytes": 932
+    },
+    {
+      "path": "limitations.json",
+      "sha256": "d9d463cd4bc7451a89dff3afde4a653022592d624a2dba3bce4fbb686993467e",
+      "bytes": 470
+    },
+    {
+      "path": "measure.py",
+      "sha256": "e3a71fa83ccfd729e9d9636a61d41853c7d3274672030f4c991d4f704c702b87",
+      "bytes": 527
+    },
+    {
+      "path": "media.py",
+      "sha256": "2b2f8c73ce2f6ff38a92825362c3ab04de598c43b52d8e1552de5e8e7d9f63bb",
+      "bytes": 8133
+    },
+    {
+      "path": "perception.py",
+      "sha256": "0319d14873efcfb373bf579580a9eb3937f6855803ff18699b4f1c45bc107b03",
+      "bytes": 7451
+    },
+    {
+      "path": "pytest.ini",
+      "sha256": "6e5a5e7ca3cc2e49c39f07505951e9d3eafca0f7f0b9bc7e0370d9bf0b40854f",
+      "bytes": 60
+    },
+    {
+      "path": "reference/00-MISSING-ORIGINALS.json",
+      "sha256": "d3fb51aaa0dba107f052cccce5ef1c19421e06ca31005b0b57b8be53ef47772f",
+      "bytes": 1002
+    },
+    {
+      "path": "reference/05-Chapter3-Gemini-Original/mehtar_ch3_v32_p1_3_core.py",
+      "sha256": "59bb8e60b1265539b55dae3b39831861258b6beef9ac071b043bb5b72bfe07bc",
+      "bytes": 91355
+    },
+    {
+      "path": "reference/05-Chapter3-Gemini-Original/test_ch3_v32_p1_3_audit_suite.py",
+      "sha256": "601ebf18268bcedcb8d3ec803dc8cf4d00766ca25ba33eaf865adab8f7dfd966",
+      "bytes": 26515
+    },
+    {
+      "path": "reference/COLOUR-LICENSE.txt",
+      "sha256": "cd9efcd4b6ac5218189d90ffc25f9766f8411e62c5526c452145e1cc8b19baf7",
+      "bytes": 1465
+    },
+    {
+      "path": "reference/EXTRACTED_UNTESTED/mehtar_ch1_scene_science.py",
+      "sha256": "eb78dea721f6baac4b8abc4f408ef544dae358be1b9c1d381add4c526e7f82b5",
+      "bytes": 9143
+    },
+    {
+      "path": "reference/EXTRACTED_UNTESTED/mehtar_ch2_perceptual_science.py",
+      "sha256": "7e91421151d9c1023ec2fb86aca1ab9b241588dc4001ba4ba5e3e55e697f769c",
+      "bytes": 25721
+    },
+    {
+      "path": "reference/EXTRACTED_UNTESTED/test_chapters_1_2_reference.py",
+      "sha256": "b08c62727ac5735e2bca8e82f59d1396ece9aa5ba5a1eb25fa88a05a4e969f64",
+      "bytes": 15350
+    },
+    {
+      "path": "references.txt",
+      "sha256": "f63fe581e8044cbca2043b3f4d2da4ba0715c05d04f08941685014a58bd2c732",
+      "bytes": 816
+    },
+    {
+      "path": "schema.json",
+      "sha256": "3b1db219d86a2ceb377164a95d58d031a83fa33965be55b87f947701235ab3cd",
+      "bytes": 781
+    },
+    {
+      "path": "sharma.txt",
+      "sha256": "928b90e6ec2c965534855f61a88c3e69632ac731bca652bb0626315d41ad6caa",
+      "bytes": 1829
+    },
+    {
+      "path": "techniques.json",
+      "sha256": "edf1c073d5733241dfee3a859e26fa3ced7b85c507b21d2ae70bce36a5e3647d",
+      "bytes": 601
+    },
+    {
+      "path": "test_rebuild.py",
+      "sha256": "1c81c454341b7901832df16db2edb5c0ba4206ca8db17ade7a3d321dc1219ae8",
+      "bytes": 18097
+    },
+    {
+      "path": "verify.sh",
+      "sha256": "60a8fcbb217f55521aed15afdd8f8afdb8c31ee789163f9850792ef75983fc4e",
+      "bytes": 210
+    }
+  ],
+  "status": "SOURCE_ONLY_IMPORTED; runtime not independently reassessed; evidence, raw media and model weights remain in original archive"
+}

@@ -1,0 +1,54 @@
+{
+  "project_id": "",
+  "brand": "",
+  "brief_version": "",
+  "source_files": [],
+  "applicable_rules": [],
+  "conflicts": [],
+  "beat_plan": [
+    {
+      "beat_id": null,
+      "source_id": null,
+      "start_pts": null,
+      "end_pts": null,
+      "time_base": null,
+      "spoken_text": null,
+      "transcript_confidence": null,
+      "communication_goal": null,
+      "brand_context": null,
+      "primary_concept": null,
+      "alternate_concept": null,
+      "technique": null,
+      "material": null,
+      "typography": null,
+      "animation_curve": null,
+      "camera": null,
+      "color_protection": null,
+      "compositing": null,
+      "audio_cue": null,
+      "transition": null,
+      "risk": null,
+      "evidence": null,
+      "review_status": null
+    }
+  ],
+  "preview_a": null,
+  "preview_b": null,
+  "human_choice": null,
+  "rendered_file": null,
+  "review": {
+    "coverage": {},
+    "scores": {
+      "COLOR_LIGHT": null,
+      "ANIMATION_RHYTHM": null,
+      "TYPOGRAPHY": null,
+      "COMPOSITING": null,
+      "CREATIVITY_STORY": null,
+      "SOUND": null
+    },
+    "issues": [],
+    "total": null,
+    "status": "NOT_ASSESSED",
+    "human_approval": null
+  }
+}

@@ -1,0 +1,127 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "core": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "rebuild-0.2.1-rc0"
+        },
+        "scope": {
+          "enum": [
+            "SYNTHETIC_FIXTURE_ONLY",
+            "PROJECT_INPUTS"
+          ]
+        },
+        "sources": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "source_id": {
+                "enum": [
+                  "STANDARD",
+                  "C1517",
+                  "C1531",
+                  "C1532",
+                  "C1534",
+                  "FIXTURE"
+                ]
+              },
+              "canonical_name": {
+                "type": "string",
+                "pattern": "^[^/\\\\]+$"
+              },
+              "exists": {
+                "type": "boolean"
+              },
+              "permission": {
+                "enum": [
+                  "READ_ONLY",
+                  "FIXTURE_ONLY"
+                ]
+              },
+              "mime": {
+                "enum": [
+                  null,
+                  "application/octet-stream",
+                  "application/zip",
+                  "video/mp4",
+                  "text/plain"
+                ]
+              },
+              "sha256": {
+                "anyOf": [
+                  {
+                    "type": "string",
+                    "pattern": "^[0-9a-f]{64}$"
+                  },
+                  {
+                    "const": null
+                  }
+                ]
+              },
+              "bytes": {
+                "type": [
+                  "integer",
+                  "null"
+                ],
+                "minimum": 0
+              },
+              "status": {
+                "enum": [
+                  "EXECUTED_PASS",
+                  "BLOCKED"
+                ]
+              },
+              "reason": {
+                "enum": [
+                  null,
+                  "EMPTY",
+                  "MISSING",
+                  "CORRUPT"
+                ]
+              }
+            },
+            "required": [
+              "source_id",
+              "canonical_name",
+              "exists",
+              "permission",
+              "mime",
+              "sha256",
+              "bytes",
+              "status",
+              "reason"
+            ]
+          },
+          "minItems": 1,
+          "maxItems": 5,
+          "uniqueItems": true
+        }
+      },
+      "required": [
+        "version",
+        "scope",
+        "sources"
+      ]
+    },
+    "core_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "input_root": {
+      "type": "string",
+      "pattern": "^/"
+    }
+  },
+  "required": [
+    "core",
+    "core_sha256",
+    "input_root"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

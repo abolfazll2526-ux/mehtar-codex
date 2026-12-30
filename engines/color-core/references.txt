@@ -1,0 +1,13 @@
+https://docs.acescentral.com/rgc/specification/
+https://docs.acescentral.com/system-components/output-transforms/
+https://opencolorio.readthedocs.io/
+https://ffmpeg.org/ffmpeg-filters.html#zscale
+https://bottosson.github.io/posts/oklab/
+https://hajim.rochester.edu/ece/sites/gsharma/ciede2000/
+https://www.w3.org/TR/css-color-4/
+https://www.itu.int/rec/R-REC-BT.709
+https://www.itu.int/rec/R-REC-BT.1886
+https://www.itu.int/rec/R-REC-BT.2100
+Sony S-Log3: full code / 1023. Independent executable checks: colour.models.log_decoding_SLog3 and OCIO studio-config-v2.2.0_aces-v1.3_ocio-v2.4.
+Sharma, Wu, Dalal (2005), DOI 10.1002/col.20070. Numerical fixture transcribed from colour/difference/tests/test_delta_e.py (0.4.7), including row 14.
+Input https://drive.google.com/file/d/17ZS8rFBfr-yZOekeSv-6Sekb0sde48TC/view

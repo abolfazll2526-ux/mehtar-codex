@@ -1,0 +1,49 @@
+<!doctype html><html lang=fa dir=rtl><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>مهتر | داوری گفتار</title>
+<style>
+*{box-sizing:border-box}body{background:#101824;color:#ecf3fa;font:16px/1.8 Tahoma,Arial;margin:0 auto;max-width:910px;padding:14px}header,nav,.row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}header{justify-content:space-between}h1{font-size:21px;margin:0}small,#hint{color:#afc2d7}article{border:1px solid #32455a;background:#192737;padding:15px;border-radius:16px;margin:12px 0}button,input,select{border-radius:9px;padding:9px 11px;border:1px solid #45596e;background:#213349;color:white;font:inherit;max-width:100%}button{cursor:pointer}button.active,.go{color:#062a28;background:#72e5cc}button:focus{outline:2px solid #e9bc75}#list{width:100%;margin-top:10px}canvas{width:100%;height:108px;background:#0e1926;border-radius:10px;touch-action:pan-y}audio{width:100%;height:40px}#hint{font-size:14px}#title{font-size:25px;color:#ffda9d}#msg{color:#7ceac9}label{flex:1;min-width:110px}input{width:100%}input[type=number]{direction:ltr}p{margin:6px auto}#context{font-size:14px}nav button{flex:1;font-size:14px;padding:7px}#details{max-height:130px;overflow:auto}#terms{color:#f3c887;font-size:14px}
+</style>
+<header><h1>مهتر · داوری گفتار</h1><small id=count></small></header>
+<nav id=tabs></nav><select id=list aria-label="انتخاب مورد"></select>
+<article><div class=row><b id=title></b><small id=tag></small></div><p id=context></p><p id=terms></p><div id=details></div>
+<canvas id=wave width=1500 height=200 dir=ltr></canvas><div id=hint>زمان از چپ به راست است. روی موج بزن تا نزدیک‌ترین مرز جابه‌جا شود.</div>
+<div class=row><label>آغاز، ثانیه<input id=a type=number min=0 step=.001></label><label>پایان، ثانیه<input id=b type=number min=0 step=.001></label></div>
+<p id=timing></p><audio id=player controls></audio>
+<div class=row><button class=go id=play>شنیدن با حاشیه</button><button id=solo>فقط بازه</button><button id=prior>مرز قبلی</button><button id=full>کل راش</button></div>
+<p><label>متن شنیده‌شده یا اصلاح پیشنهادی<input id=edit></label></p><input id=note placeholder="یادداشت داوری"><p class=row><select id=decision><option>نیاز به بازبینی</option><option>تأیید متن و مرز</option><option>رد پیشنهاد</option><option>نامفهوم</option></select><button class=go id=save>ثبت داوری</button><span id=msg></span></p>
+<div class=row><button id=prev>قبلی</button><button id=next>بعدی</button><button id=add>＋ واژهٔ جاافتاده</button></div></article>
+<div class=row><button id=download>دریافت فایل داوری</button><button id=restore>بازیابی داوری</button><input hidden type=file id=file accept=".json"></div><small>بعد از ثبت، فایل داوری را هم دریافت کن. ذخیرهٔ مرورگر ممکن است با تغییر دستگاه یا مسیر فایل از دست برود.</small>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id),txt=(id,v)=>$(id).textContent=v,fa=n=>n.toLocaleString('fa-IR'), key='MEHTAR-021-shin', raw={}, waves={},audio=$('player')
+let store={notes:{},extra:[]},tab=0,idx=0,item,limit=0,lo,hi,url
+try{store=JSON.parse(localStorage.getItem(key))||store}catch{}
+for(let [k,v] of Object.entries(data.audio)){
+let bytes=Uint8Array.from(atob(v),c=>c.charCodeAt(0)),view=new DataView(bytes.buffer),off=12
+while(view.getUint32(off)!==0x64617461)off+=8+view.getUint32(off+4,true)
+waves[k]=new Int16Array(bytes.buffer,off+8,view.getUint32(off+4,true)/2);raw[k]=URL.createObjectURL(new Blob([bytes],{type:'audio/wav'}))}
+const rows=()=>[data.words,data.alerts,data.network,store.extra][tab],secs=n=>+(n/16000).toFixed(6), read=()=>['a','b'].map(x=>Math.round(16000*parseFloat($(x).value)))
+function tabs(){ $('tabs').replaceChildren();['واژه‌ها','هشدارهای پایه','اختلاف‌های تازه','جاافتاده‌ها'].forEach((x,i)=>{let b=document.createElement('button');b.textContent=x+' '+fa([49,54,data.network.length,store.extra.length][i]);b.className=i==tab?'active':'';b.disabled=i==3&&!store.extra.length;b.onclick=()=>show(i,0);$('tabs').append(b)})}
+function show(t,j){audio.pause();tab=t;idx=j;item=rows()[j];tabs();$('list').replaceChildren(...rows().map((x,i)=>new Option((store.notes[x.uid]?'✓ ':'')+fa(i+1)+' · '+x.source+' · '+x.text,i)));$('list').selectedIndex=j
+let s=store.notes[item.uid]||{},k=item.source;limit=waves[k].length;audio.src=raw[k];txt('count',fa(Object.keys(store.notes).length)+' داوری ثبت‌شده');txt('title',item.text);txt('tag',k+' · '+item.label);txt('context',data.context[k]);txt('terms',item.reason||'');txt('details',item.detail||'');txt('msg','');$('edit').value=s.text??(tab===0?item.text:'');$('note').value=s.note||'';$('decision').selectedIndex=s.decision||0
+let [l,h]=s.range||item.range;$('a').value=secs(l);$('b').value=secs(h);$('prior').disabled=!item.before;draw()}
+function draw(){let [l,h]=read(),c=$('wave').getContext('2d'),x=waves[item.source]
+if(!(l>=0&&l<h&&h<=limit)){txt('timing','بازه معتبر نیست');return false}
+lo=Math.max(0,l-9000);hi=Math.min(limit,h+9000);let px=i=>(i-lo)*1500/(hi-lo)
+c.clearRect(0,0,1500,200);c.fillStyle='#205755';c.fillRect(px(l),0,px(h)-px(l),200);c.fillStyle='#8befdd'
+for(let i=0;i<1500;i++){let p=0;for(let n=lo+Math.floor(i*(hi-lo)/1500);n<lo+(i+1)*(hi-lo)/1500;n++)p=Math.max(p,Math.abs(x[n]));let z=Math.min(98,p/60);c.fillRect(i,100-z,1,2*z+1)}
+c.fillStyle='#ffc976';for(let v of [l,h])c.fillRect(px(v),0,4,200)
+txt('timing',fa((h-l)/16)+' میلی‌ثانیه · فریم '+fa(Math.floor(l/640))+' تا '+fa(Math.ceil(h/640)-1));return true}
+$('wave').onclick=e=>{let [l,h]=read(),v=Math.round(lo+(hi-lo)*e.offsetX/$('wave').clientWidth);$(Math.abs(v-l)<Math.abs(v-h)?'a':'b').value=secs(v);draw()}
+function clip(r,pad){if(!draw())return;let x=waves[item.source].slice(Math.max(0,r[0]-pad),Math.min(limit,r[1]+pad)),buf=new ArrayBuffer(44+x.byteLength),v=new DataView(buf)
+for(let [a,s] of [[0,'RIFF'],[8,'WAVEfmt '],[36,'data']])for(let i=0;i<s.length;i++)v.setUint8(a+i,s.charCodeAt(i))
+for(let [a,z] of [[4,36+x.byteLength],[16,16],[24,16000],[28,32000],[40,x.byteLength]])v.setUint32(a,z,true)
+for(let [a,z] of [[20,1],[22,1],[32,2],[34,16]])v.setUint16(a,z,true)
+new Int16Array(buf,44).set(x);if(url)URL.revokeObjectURL(url);url=URL.createObjectURL(new Blob([buf],{type:'audio/wav'}));audio.src=url;audio.play()}
+$('a').oninput=$('b').oninput=draw;$('play').onclick=()=>clip(read(),4000);$('solo').onclick=()=>clip(read(),0);$('prior').onclick=()=>clip(item.before,0);$('full').onclick=()=>{audio.src=raw[item.source];audio.play()}
+$('prev').onclick=()=>show(tab,Math.max(idx-1,0));$('next').onclick=()=>show(tab,Math.min(rows().length-1,idx+1));$('list').onchange=e=>show(tab,+e.target.value)
+$('add').onclick=()=>{if(!draw())return;store.extra.push({source:item.source,text:'واژهٔ جدید',uid:'extra-'+Date.now(),range:read(),label:'جاافتاده'});show(3,store.extra.length-1)}
+$('save').onclick=()=>{if(!draw())return;let decision=$('decision').selectedIndex,text=$('edit').value.trim();if((decision===1||tab===3)&&!text)return txt('msg','متن را وارد کن')
+store.notes[item.uid]={source:item.source,range:read(),text,decision,status:$('decision').value,note:$('note').value,time:new Date().toISOString()};show(tab,idx);try{localStorage.setItem(key,JSON.stringify(store));txt('msg','ثبت شد')}catch{txt('msg','فایل داوری را دریافت کن')}}
+$('download').onclick=()=>{let a=document.createElement('a');a.download='MEHTAR-review.json';a.href=URL.createObjectURL(new Blob([JSON.stringify({...store,version:key,sample_rate:16000},null,2)],{type:'application/json'}));a.click()}
+$('restore').onclick=()=>$('file').click();$('file').onchange=async e=>{try{let v=JSON.parse(await e.target.files[0].text());if(v.version!==key||!v.notes||!Array.isArray(v.extra))throw Error();store=v;show(0,0)}catch{txt('msg','فایل نامعتبر')}}
+show(0,0)
+</script></html>

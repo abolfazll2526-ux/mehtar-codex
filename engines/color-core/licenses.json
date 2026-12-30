@@ -1,0 +1,23 @@
+{
+  "cffi": "MIT-0",
+  "colour-science": "BSD-3-Clause",
+  "cryptography": "Apache-2.0 OR BSD-3-Clause",
+  "hypothesis": "MPL-2.0",
+  "ImageIO": "BSD-2-Clause",
+  "iniconfig": "MIT",
+  "lazy-loader": "BSD-3-Clause",
+  "networkx": "BSD-3-Clause",
+  "numpy": "BSD-3-Clause AND 0BSD AND MIT AND CC0-1.0",
+  "opencolorio": "Copyright Contributors to the OpenColorIO Project.",
+  "opencv-python-headless": "Apache 2.0",
+  "packaging": "Apache-2.0 OR BSD-2-Clause",
+  "pillow": "MIT-CMU",
+  "pluggy": "MIT",
+  "pycparser": "BSD-3-Clause",
+  "Pygments": "BSD-2-Clause",
+  "pytest": "MIT",
+  "scikit-image": "Files: *\n Copyright: 2009-2022 the scikit-image team\n License: BSD-3-Clause\n\n Files: doc/source/themes/scikit-image/layo",
+  "scipy": "Copyright (c) 2001-2002 Enthought, Inc. 2003, SciPy Developers.\n All rights reserved.\n\n Redistribution and use in source",
+  "sortedcontainers": "Apache 2.0",
+  "tifffile": "BSD-3-Clause"
+}

@@ -1,0 +1,277 @@
+{
+  "type": "rebuild_proposed_not_original_code",
+  "original_version": "v0.7.0",
+  "rebuild_namespace": "MEHTAR-Rush-Rebuild",
+  "phases": [
+    {
+      "id": "0",
+      "name": "ممیزی محیط، ابزار، مجوز و معماری؛ رجیستری، manifest، state، schemas، CLI",
+      "outputs": [
+        "phase0_audit.json",
+        "tool_registry.yaml",
+        "input_manifest.json",
+        "state.json",
+        "requirements-phase0.lock"
+      ],
+      "gate": "چک قابلیت اجرا، اثرانگشت و هش، ورودی خراب و داده مصنوعی جدا",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "1",
+      "name": "Ingest، ffprobe، timebase دقیق Fraction، نگاشت frame/PTS، proxy، audio 16k mono؛ هیچ تغییر اصل راش",
+      "outputs": [
+        "manifest.json",
+        "benchmarks.json",
+        "frame_maps/",
+        "proxies/",
+        "audio_16k/"
+      ],
+      "gate": "CFR/VFR و offset و immutability آزمایش شوند",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "2",
+      "name": "ASR فارسی چندمدلی، VAD، کلمات تایم‌دار، uncertainty، گوینده UNKNOWN؛ ground truth انسانی",
+      "outputs": [
+        "words.json",
+        "segments.json",
+        "review_workbench.html",
+        "ground_truth_review.csv"
+      ],
+      "gate": "WER/CER و خطای مرز کلمه فقط با برچسب واقعی",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "2.1",
+      "name": "بررسی سه مدل، تطبیق کلید کلمات، غیر دیالوگ و کاندیدای شمارش؛ بازبینی WAV",
+      "outputs": [
+        "words_local_aligned.json",
+        "ASR disagreements",
+        "ground_truth_review.csv"
+      ],
+      "gate": "هیچ کلمه یا صوت بدون شاهد حذف نشود، لینک شواهد درست",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "3",
+      "name": "مشاهده فریم‌بندی و حرکت، وضعیت چشم/دهان/نگاه، نه تشخیص هویت؛ محدودیت proxy",
+      "outputs": [
+        "per-frame evidence",
+        "benchmark",
+        "review CSV"
+      ],
+      "gate": "تمام فریم‌ها، بازتاب و occlusion بررسی شوند",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "4",
+      "name": "Prosody صرفاً صوتی: مکث، F0، تأکید، انرژی، ریتم، کنترل منفی و UNKNOWN",
+      "outputs": [
+        "prosody.json",
+        "rhythm_events.json",
+        "emphasis_candidates.json",
+        "benchmark.json",
+        "prosody_ground_truth_review.csv"
+      ],
+      "gate": "سقف F0 و نویز؛ RTF واقعی، دقت معنایی بدون برچسب NOT_ASSESSED",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "5",
+      "name": "مقایسه برداشت، بردارهای مجزای صوت/محتوا/تصویر؛ restart و word correction",
+      "outputs": [
+        "take_groups.json",
+        "take_comparison.json",
+        "candidate_rankings.json",
+        "ground_truth_review.csv"
+      ],
+      "gate": "هیچ برنده خودکار، lip sync نامعلوم مسدود",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "6",
+      "name": "Fusion بر پایه شواهد، semantic beats، تعارض و شواهد، بدون میانگین کور",
+      "outputs": [
+        "evidence_timeline.json",
+        "semantic_beats.json",
+        "multimodal_fusion.json",
+        "conflict_register.json",
+        "evidence_index.json"
+      ],
+      "gate": "تایم‌بیس صحیح و هر تعارضِ مسدودکننده حفظ شود",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "7",
+      "name": "دو کانسپت مستقل و مسیر OTIO غیرمخرب؛ rule_id و نقشه تکنیک",
+      "outputs": [
+        "edit_proposals.json",
+        "technique_map.json",
+        "decision_register.json",
+        "two draft OTIO",
+        "human_choice_review.csv"
+      ],
+      "gate": "Roundtrip؛ applied=false؛ render_executed=false",
+      "historical_status": "REPORTED_EXECUTED_PASS",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "8",
+      "name": "اعتبارسنجی واقعی ۰–۷ روی چند پروژه با برچسب کاربر و holdout مستقل",
+      "outputs": [
+        "evaluation",
+        "ground truth",
+        "calibration report",
+        "evidence register"
+      ],
+      "gate": "عدم استفاده از تایید کارفرما به عنوان معیار؛ سنجه‌های نامعلوم بدون نمره",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "9",
+      "name": "مغز کارگردان، بریف و مخاطب، تحلیل معنا، سه کانسپت مستقل",
+      "outputs": [
+        "Creative Brief",
+        "Concept Plan"
+      ],
+      "gate": "تایید کاربر، دلیل و ریسک هر کانسپت",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "10",
+      "name": "استوری‌بورد و دکوپاژ، timeline، کات، ریتم، حرکت دوربین، مکث، نقطه اوج",
+      "outputs": [
+        "visual storyboard",
+        "editable timeline"
+      ],
+      "gate": "تایم کد و Flow واقعی",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "11",
+      "name": "کارگردان هنری، تایپو، متریال، نور و رنگ، 3D، صدا، فاصله و عمق",
+      "outputs": [
+        "Art Direction Plan",
+        "technique map"
+      ],
+      "gate": "رنگ محصول ثابت، عدم همپوشانی صورت، تنوع تکنیک",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "12",
+      "name": "آداپتور عملیاتی Color Core، EffectCraft، Animation، ترکینگ، روتو، matting، depth، camera pose و صدا",
+      "outputs": [
+        "versioned contracts",
+        "real tests",
+        "three 15s previews"
+      ],
+      "gate": "شفافیت شیشه، speed ramp و تایپو پشت مجری واقعاً اجرا شوند",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "13",
+      "name": "اجرای طرح تایید شده؛ پروژه editable، checkpoint/retry، رندر",
+      "outputs": [
+        "video candidate",
+        "project",
+        "manifest",
+        "checkpoints"
+      ],
+      "gate": "پخش و صحت نسخه و عدم تغییر راش",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "14",
+      "name": "داوری مستقل؛ فریم‌به‌فریم و شنیدن واقعی صدا، اصلاح و بازبینی کل نسخه",
+      "outputs": [
+        "QC report",
+        "exact timecodes",
+        "evidence",
+        "remediation"
+      ],
+      "gate": "۹۰/۱۰۰ و ۸۰٪ هر دسته، صفر خطای بحرانی، تایید نهایی فقط کاربر",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "15",
+      "name": "یادگیری سلیقه خود ابوالفضل بر اساس قبول/رد و علت، قابلیت rollback",
+      "outputs": [
+        "owner preference model",
+        "decision log"
+      ],
+      "gate": "بدون استفاده نمونه کارفرما؛ تغییر قواعد قطعی با تایید",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    },
+    {
+      "id": "16",
+      "name": "آزمون واقعی سه پروژه شین، راد و صنعتی از راش تا رندر",
+      "outputs": [
+        "three full projects",
+        "quality/speed/cost report"
+      ],
+      "gate": "کاربر کیفیت را تایید کند",
+      "historical_status": "NOT_ASSESSED",
+      "rebuild_status": "NOT_ASSESSED",
+      "applied": false,
+      "render_executed": false
+    }
+  ],
+  "acceptance": {
+    "owner": "Abolfazl Nemati",
+    "employer_reference_is_criterion": false,
+    "needs_owner_approval": true,
+    "min_score": 90,
+    "min_per_category": 0.8,
+    "critical_errors": 0
+  }
+}
