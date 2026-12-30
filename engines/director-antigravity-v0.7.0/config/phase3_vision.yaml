@@ -1,0 +1,67 @@
+phase: 3
+engine_version: "0.3.0"
+execution_mode: "cpu_only"
+observational_only: true
+use_speech_text_confirmation: false
+perform_identity_recognition: false
+apply_eye_tracker_to_edit: false
+apply_3d_camera_tracker_to_edit: false
+allow_paid_apis: false
+allow_external_upload: false
+allow_gemini_as_reference: false
+
+models:
+  dir: "models/mediapipe"
+  face_landmarker: "face_landmarker.task"
+  hand_landmarker: "hand_landmarker.task"
+  pose_landmarker: "pose_landmarker_lite.task"
+
+gaze_and_glasses:
+  # Specular glare threshold inside eye ROI (HSV: V >= 240 and S <= 45)
+  glare_v_min: 240
+  glare_s_max: 45
+  # Above this fraction of glare pixels in either eye ROI, mark gaze UNKNOWN.
+  glare_unknown_ratio: 0.04
+  # Minimum EAR below which eye is considered closed (blink or shut) -> iris gaze UNKNOWN.
+  ear_closed_threshold: 0.19
+  # Head angle limits beyond which MediaPipe iris gaze becomes unreliable -> UNKNOWN.
+  max_reliable_head_abs_yaw_deg: 28.0
+  max_reliable_head_abs_pitch_deg: 22.0
+  # Dark red/opaque frame occlusion check inside eye ROI margin
+  dark_frame_v_max: 55
+  dark_frame_unknown_ratio: 0.32
+
+camera_flow:
+  max_corners: 180
+  quality_level: 0.015
+  min_distance_px: 12
+  fb_error_max_px: 1.5
+  ransac_reproj_threshold_px: 2.5
+  min_bg_keypoints: 15
+  min_inliers: 10
+  min_inlier_ratio: 0.55
+  # Background Laplacian variance below this flags low-texture (bright/bokeh wall).
+  min_bg_laplacian_var: 12.0
+  shake_translation_px_threshold: 2.0
+  shake_rotation_deg_threshold: 0.25
+
+events:
+  # Short eye closures <= 450ms (~11 frames at 25fps) are NORMAL blinks, NOT edit errors.
+  blink_max_ms: 450.0
+  # Relative pitch drop below rush median OR absolute pitch threshold:
+  head_look_down_pitch_deg: -10.0
+  head_look_down_rel_drop_deg: -6.5
+  head_look_down_min_frames: 6
+  gaze_look_down_ratio_threshold: 0.63
+  gaze_look_down_min_frames: 6
+  visual_pause_max_motion: 0.008
+  visual_pause_min_frames: 15
+  hand_motion_vel_threshold: 0.032
+  hand_motion_min_frames: 4
+  blur_drop_ratio_vs_median: 0.58
+  blur_drop_min_frames: 4
+  face_edge_margin_norm: 0.015
+  max_overlays_per_source: 6
+  # Safe text zone (bottom third for Shin chest-level typography per brief reference data)
+  lower_text_zone_y_min: 0.66
+  lower_text_zone_y_max: 0.96

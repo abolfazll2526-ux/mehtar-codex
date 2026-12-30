@@ -1,0 +1,43 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mehtar.local/schemas/phase0_audit.schema.json",
+  "title": "Mehtar Phase 0 Environment and Tool Audit",
+  "type": "object",
+  "required": ["schema_version", "engine_version", "host_profile", "phase_status", "tool_count", "tools"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "engine_version": { "type": "string" },
+    "host_profile": { "type": "object" },
+    "phase_status": { "type": "object" },
+    "tool_registry_path": { "type": "string" },
+    "tool_count": { "type": "integer", "minimum": 13 },
+    "tools": {
+      "type": "array",
+      "minItems": 13,
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "repo",
+          "upstream_latest",
+          "code_license",
+          "requires_model_access",
+          "cpu_compatible",
+          "estimated_ram_mb",
+          "status"
+        ],
+        "properties": {
+          "name": { "type": "string" },
+          "repo": { "type": "string" },
+          "upstream_latest": { "type": "string" },
+          "code_license": { "type": "string" },
+          "model_license": { "type": ["string", "null"] },
+          "requires_model_access": { "type": "boolean" },
+          "cpu_compatible": { "type": "boolean" },
+          "estimated_ram_mb": { "type": "integer", "minimum": 1 },
+          "status": { "type": "string" }
+        }
+      }
+    }
+  }
+}

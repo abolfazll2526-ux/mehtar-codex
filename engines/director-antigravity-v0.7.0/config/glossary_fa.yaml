@@ -1,0 +1,114 @@
+schema_version: "1.0.0"
+locale: "fa-IR"
+policy: "PROPOSAL_ONLY_NEVER_MUTATE_RAW_OR_TIMESTAMPS"
+
+# Brand terms derived from MEHTAR-CREATIVE-DIRECTION-BRIEF-FA.txt and observed ASR variants.
+# Proper names heard only in ASR (not stated in the brief) are flagged NEEDS_HUMAN_VERIFICATION.
+entries:
+  - rule_id: "GLOSS_ZANJAN"
+    canonical: "زنجان"
+    source_authority: "client_brief"
+    variants: ["زرنجا", "زانجان", "زمین جان", "زنجا"]
+    context_hint: "شهر محل فعالیت خانه بازی شین"
+
+  - rule_id: "GLOSS_SHIN"
+    canonical: "شین"
+    source_authority: "client_brief"
+    variants: ["شیم", "سین"]
+    context_hint: "نام برند خانه بازی شین (@shinlaand)"
+
+  - rule_id: "GLOSS_DIRECT_SHIN"
+    canonical: "دایرکت شین"
+    source_authority: "client_brief_and_colloquial"
+    variants: ["درکت شیم", "دایرق دشیم", "دایرکت شیم"]
+    context_hint: "دعوت به ارسال رزومه در دایرکت"
+
+  - rule_id: "GLOSS_MORABIHA"
+    canonical: "مربی‌های"
+    source_authority: "client_brief"
+    variants: ["ماربیای", "ما ربیای", "مربی های", "مربیهای"]
+    context_hint: "جمع محاوره‌ای/رسمی مربی"
+
+  - rule_id: "GLOSS_KARBALAD"
+    canonical: "کاربلد"
+    source_authority: "client_brief"
+    variants: ["کاربالد"]
+    context_hint: "صفت مربی‌های زنجان در بریف"
+
+  - rule_id: "GLOSS_POSHT_DAR"
+    canonical: "پشت درهای بسته مونده"
+    source_authority: "client_brief"
+    variants: ["پشت دریه بسته منده", "باشه داره بست مونده"]
+    context_hint: "عبارت ثبت‌شده در بخش ۳ بریف شین"
+
+  - rule_id: "GLOSS_CAMP_TABESTOONE"
+    canonical: "کمپ تابستونه"
+    source_authority: "colloquial_persian_needs_human_confirm"
+    variants: ["کب تابسونه", "کنبتا بسونه", "کب تابستونه"]
+    context_hint: "نیازمند تأیید شنیداری انسان در C1531"
+
+  - rule_id: "GLOSS_KHANEVADEHA"
+    canonical: "خانواده‌ها"
+    source_authority: "colloquial_persian_needs_human_confirm"
+    variants: ["خانه و دها", "خانواده ها"]
+    context_hint: "پس‌زمینه گفتار C1531"
+
+  - rule_id: "GLOSS_ESTEGHBAL_ALI"
+    canonical: "استقبال عالی"
+    source_authority: "colloquial_persian_needs_human_confirm"
+    variants: ["استقبال آلی"]
+    context_hint: "عبارت محاوره‌ای در C1531"
+
+  - rule_id: "GLOSS_REZOMEH"
+    canonical: "رزومه"
+    source_authority: "colloquial_persian"
+    variants: ["رزام", "رزوم"]
+    context_hint: "دعوت به ارسال رزومه در C1532"
+
+  - rule_id: "GLOSS_REZOMET"
+    canonical: "رزومت"
+    source_authority: "colloquial_persian"
+    variants: ["رزامت", "رزومات"]
+    context_hint: "صورت محاوره‌ای «رزومه‌ات» در C1532"
+
+  - rule_id: "GLOSS_SAHNET_KAME"
+    canonical: "صحنت کمه"
+    source_authority: "colloquial_persian_needs_human_confirm"
+    variants: ["سهنه تیمه", "سهنه تکمه", "سحنه تکنم"]
+    context_hint: "جمله پایانی دعوت در C1532 و C1534 — نیازمند تأیید شنیداری"
+
+  - rule_id: "GLOSS_DAGHIGHAN"
+    canonical: "دقیقاً"
+    source_authority: "colloquial_persian"
+    variants: ["درقیقاً", "دقیغاً"]
+    context_hint: "تأکید گفتار در C1532 و C1534"
+
+  - rule_id: "GLOSS_BALADI"
+    canonical: "بلدی"
+    source_authority: "client_brief"
+    variants: ["ولدی"]
+    context_hint: "عبارت «زبون خنده بچه‌ها رو بلدی» در بریف"
+
+  - rule_id: "GLOSS_KHANDEH"
+    canonical: "خنده‌ی"
+    source_authority: "client_brief"
+    variants: ["خندهی", "خندهه"]
+    context_hint: "اصلاح املایی نمایشی؛ متن خام حفظ می‌شود"
+
+  - rule_id: "GLOSS_BACHAHA"
+    canonical: "بچه‌ها"
+    source_authority: "client_brief"
+    variants: ["بچه ها", "بچهار"]
+    context_hint: "اصلاح نیم‌فاصله نمایشی"
+
+  - rule_id: "GLOSS_NA_DIDE"
+    canonical: "نه دیده می‌شه و نه به بچه‌ها می‌رسه"
+    source_authority: "client_brief"
+    variants: ["ندیده میشه و نام بچه ها میرسه", "نا دیده میشه و نا به بچه ها میرس"]
+    context_hint: "بخش ۳ بریف شین؛ نیازمند تطابق شنیداری با C1517"
+
+  - rule_id: "GLOSS_PRESENTER_NAME"
+    canonical: "پریا محمدی"
+    source_authority: "asr_observed_NEEDS_HUMAN_VERIFICATION"
+    variants: ["پریا محمدی"]
+    context_hint: "نام خاص شنیده‌شده از ASR در C1531؛ در بریف نیامده — تأیید املا/نام توسط مالک ضروری است"

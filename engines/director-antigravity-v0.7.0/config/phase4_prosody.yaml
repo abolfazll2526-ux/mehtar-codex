@@ -1,0 +1,54 @@
+phase: 4
+engine_version: "0.4.0"
+execution_mode: "cpu_only"
+use_unverified_asr_text: false
+apply_cuts_or_effects: false
+choose_takes: false
+guess_speaker_identity: false
+allow_paid_apis: false
+allow_external_upload: false
+allow_gemini_as_reference: false
+
+audio:
+  sample_rate: 16000
+  frame_length: 1024
+  hop_length: 160   # Exact 10.0 ms frame grid
+
+f0:
+  method: "librosa_pyin"
+  fmin_hz: 65.0
+  fmax_hz: 500.0
+  min_voiced_prob: 0.50
+  max_spectral_flatness_for_valid_f0: 0.35
+  max_jump_semitones_per_hop: 9.0
+
+vad_policy:
+  # Reuse strictly acoustic Silero VAD raw spans from Phase 2 cache (zero text used).
+  vad_cache_path: "workspace/phase2/_cache/vad.json"
+  edge_probe_ms: 80.0
+  edge_clip_above_floor_db: 6.0
+
+events:
+  pause_short_min_ms: 150.0
+  pause_medium_min_ms: 450.0
+  pause_long_min_ms: 900.0
+  phrase_min_pause_ms: 220.0
+  emphasis_rms_z_min: 1.0
+  emphasis_delta_db_min: 18.0
+  emphasis_f0_st_min: 1.8
+  emphasis_min_gap_sec: 0.40
+  beat_onset_percentile: 78.0
+  beat_min_gap_sec: 0.22
+  rate_window_sec: 1.6
+  rate_step_sec: 0.4
+  rate_change_rel_ratio: 0.28
+  noise_flatness_threshold: 0.45
+  noise_snr_min_db: 8.0
+  breath_min_above_floor_db: 4.0
+  breath_max_above_floor_db: 18.0
+  breath_high_band_ratio_min: 0.15
+  offcamera_above_floor_db: 10.0
+  evidence_pad_ms: 300.0
+  max_positive_wav_per_source: 6
+  max_unknown_wav_per_source: 4
+  max_control_wav_per_source: 2

@@ -1,0 +1,58 @@
+project:
+  name: "mehtar-shin-rushes"
+  version: "0.1.0"
+  locale: "fa-IR"
+  execution_mode: "cpu_first"
+  allow_paid_apis: false
+  allow_external_data_egress: false
+  allow_source_mutation: false
+
+ingest:
+  timebase:
+    # Maximum allowed PTS drift between original rush and generated analysis proxy.
+    pts_tolerance_ms: 1.0
+    # Tolerance in stream ticks when classifying CFR vs VFR from inter-frame PTS deltas.
+    vfr_tick_tolerance: 1
+  proxy:
+    enabled: true
+    # Preserve aspect ratio, fit within bounding box (portrait 9:16 -> 540x960 max).
+    max_width: 540
+    max_height: 960
+    codec: "libx264"
+    preset: "veryfast"
+    crf: 28
+    # Short GOP for fast frame-accurate scrubbing in Phase 3 critical-event review.
+    gop: 25
+    pix_fmt: "yuv420p"
+    audio_codec: "aac"
+    audio_bitrate: "96k"
+  audio:
+    # Phase 2-ready analytical audio extraction (mono 16kHz PCM, unaltered duration).
+    enabled: true
+    sample_rate: 16000
+    channels: 1
+    codec: "pcm_s16le"
+  av_sync:
+    # Offset threshold between audio and video start PTS / duration.
+    warn_offset_ms: 40.0
+    fail_offset_ms: 120.0
+  evidence:
+    extract_keyframes: true
+    # Extract first, middle, and last frame snapshots as inspectable PNG evidence.
+    snapshot_positions: ["start", "middle", "end"]
+
+# Reference/quarantined artifacts documented explicitly (Gemini report deferred to Phase 8).
+deferred_artifacts:
+  gemini_reanalysis:
+    drive_id: "1yC-KTbPRoN2mkYOb8FiDdrCfZFhtaIxa"
+    name: "MEHTAR-SHIN-GEMINI-REANALYSIS-FA.txt"
+    status: "DEFERRED_TO_PHASE_8"
+    reason: "Must not be read before independent Mehtar engine analysis completes."
+
+phase_gates:
+  phase_2_persian_speech: "NOT_ASSESSED"
+  phase_3_performance_vision: "NOT_ASSESSED"
+  phase_4_prosody_editorial: "NOT_ASSESSED"
+  phase_5_take_intelligence: "NOT_ASSESSED"
+  phase_6_multimodal_fusion: "NOT_ASSESSED"
+  phase_8_shin_benchmark: "NOT_ASSESSED"

@@ -1,0 +1,54 @@
+phase: "2.1"
+engine_version: "0.2.1"
+locale: "fa-IR"
+execution_mode: "cpu_only"
+cpu_threads: 4
+allow_pyannote: false
+allow_gated_models: false
+allow_paid_apis: false
+allow_external_upload: false
+allow_gemini_as_reference: false
+
+pilot_sources: ["C1532", "C1534"]
+all_sources: ["C1517", "C1531", "C1532", "C1534"]
+
+asr_large:
+  model_id: "large-v3"
+  hf_repo: "Systran/faster-whisper-large-v3"
+  device: "cpu"
+  compute_type: "int8"
+  language: "fa"
+  beam_size: 5
+  best_of: 5
+  temperature: [0.0, 0.2, 0.4, 0.6]
+  compression_ratio_threshold: 2.2
+  log_prob_threshold: -1.0
+  no_speech_threshold: 0.6
+  repetition_penalty: 1.05
+  condition_on_previous_text: false
+  vad_mode: "vad_padded"
+  # Safety guardrail: abort extending beyond pilot if pilot peak RSS exceeds this (MB)
+  max_acceptable_rss_mb: 10500
+
+alignment:
+  backend: "whisperx"
+  model_name: "jonatasgrosman/wav2vec2-large-xlsr-53-persian"
+  language_code: "fa"
+  device: "cpu"
+  # Local constraint parameters preventing multi-second jumps on repeated takes:
+  local_chunk_pad_ms: 200
+  max_align_shift_ms: 1200.0
+  min_segment_dur_ms: 80
+
+suspicious_tokens:
+  tail_window_sec: 0.55
+  low_conf_threshold: 0.65
+
+countdown_audit:
+  pad_before_ms: 1000.0
+  pad_after_ms: 1000.0
+  targets: ["C1532", "C1534"]
+
+evaluation:
+  target_median_word_err_ms: 80.0
+  target_p95_word_err_ms: 200.0

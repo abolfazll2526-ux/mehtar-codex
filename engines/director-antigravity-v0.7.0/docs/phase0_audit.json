@@ -1,0 +1,321 @@
+{
+  "schema_version": "1.0.0",
+  "engine_version": "0.1.0",
+  "host_profile": {
+    "os": "Linux-6.18.65-x86_64-with-glibc2.39",
+    "machine": "x86_64",
+    "python_version": "3.12.16",
+    "cpu_count_logical": 4,
+    "cpu_model": "Intel(R) Xeon(R) CPU @ 2.30GHz",
+    "cpu_simd_flags": [
+      "avx",
+      "avx2",
+      "f16c",
+      "fma",
+      "sse4_2"
+    ],
+    "mem_total_mb": 16010.6,
+    "mem_available_mb": 15219.6,
+    "gpu_detected": false,
+    "execution_mode": "CPU_ONLY"
+  },
+  "phase_status": {
+    "phase_0_environment_audit": "IN_PROGRESS",
+    "phase_1_media_ingest_timebase": "IN_PROGRESS",
+    "phase_2_persian_speech": "NOT_ASSESSED",
+    "phase_3_performance_vision": "NOT_ASSESSED",
+    "phase_4_prosody_editorial": "NOT_ASSESSED",
+    "phase_5_take_intelligence": "NOT_ASSESSED",
+    "phase_6_multimodal_fusion": "NOT_ASSESSED",
+    "phase_7_full_cli_exports": "PARTIAL",
+    "phase_8_shin_benchmark": "NOT_ASSESSED"
+  },
+  "tool_registry_path": "/home/antigravity/mehtar-rush-engine/config/tool_registry.yaml",
+  "tool_count": 13,
+  "tools": [
+    {
+      "name": "PyAV",
+      "repo": "https://github.com/PyAV-Org/PyAV",
+      "upstream_latest": "v19.1.0 (2026-12-12)",
+      "pypi_latest": "19.1.0",
+      "pinned_version": "19.1.0",
+      "code_license": "BSD-3-Clause",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 120,
+      "persian_support": "N/A (media container/PTS/frame API)",
+      "key_dependencies": [
+        "bundled FFmpeg libs (libavutil 61.19, libavcodec 63.24, libavformat 63.16)"
+      ],
+      "phase": "Phase 1",
+      "status": "ACTIVE_INSTALLED",
+      "notes": "Primary exact frame/PTS demux & decode engine; wheel bundles FFmpeg libs (LGPL/GPL depends on codec build)."
+    },
+    {
+      "name": "FFmpeg",
+      "repo": "https://github.com/FFmpeg/FFmpeg",
+      "upstream_latest": "tag n8.1.4 (also n7.1.6 branch)",
+      "system_installed": "6.1.1-3ubuntu5 (Ubuntu 24.04 apt)",
+      "pinned_version": "6.1.1-3ubuntu5 (host binary)",
+      "code_license": "GPL-2.0-or-later (host build has --enable-gpl, libx264, libx265; core upstream default is LGPL-2.1-or-later)",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 250,
+      "persian_support": "libfribidi & libharfbuzz enabled in host build; subtitles/metadata UTF-8",
+      "key_dependencies": [
+        "libx264",
+        "libx265",
+        "libdav1d",
+        "libharfbuzz",
+        "libfribidi",
+        "libsoxr"
+      ],
+      "phase": "Phase 1",
+      "status": "ACTIVE_INSTALLED",
+      "notes": "Used for ffprobe cross-check, proxy generation, mono 16kHz PCM extraction, and evidence PNG frames. Commercial redistribution should review --enable-gpl flag."
+    },
+    {
+      "name": "faster-whisper",
+      "repo": "https://github.com/SYSTRAN/faster-whisper",
+      "upstream_latest": "v1.2.1 (2025-10-31)",
+      "pypi_latest": "1.2.1",
+      "pinned_version": "1.2.1 (planned Phase 2)",
+      "code_license": "MIT",
+      "model_license": "MIT (Systran/faster-whisper-large-v3, ungated)",
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 3500,
+      "persian_support": "Multilingual Whisper (language=fa); large-v3/medium/small accuracy to be measured in Phase 2",
+      "key_dependencies": [
+        "ctranslate2>=4.0,<5",
+        "huggingface_hub>=0.23",
+        "tokenizers>=0.13,<1",
+        "onnxruntime>=1.14,<2",
+        "av>=11"
+      ],
+      "phase": "Phase 2",
+      "status": "DEFERRED_PENDING_PHASE2_BENCHMARK",
+      "notes": "No PyTorch required; CPU INT8 runs well on AVX2. Estimate: small ~0.8GB, medium ~2GB, large-v3 ~3.5-4.5GB RAM. Must benchmark speed & WER on Shin rushes before locking model size."
+    },
+    {
+      "name": "whisperX",
+      "repo": "https://github.com/m-bain/whisperX",
+      "upstream_latest": "v3.8.6 (2026-05-25; main at 3.8.7rc1)",
+      "pypi_latest": "3.8.6",
+      "pinned_version": "3.8.6 (planned Phase 2 isolated venv)",
+      "code_license": "BSD-2-Clause",
+      "model_license": "Apache-2.0 (jonatasgrosman/wav2vec2-large-xlsr-53-persian, ungated)",
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 4500,
+      "persian_support": "Confirmed in whisperx/alignment.py:83 -> 'fa': jonatasgrosman/wav2vec2-large-xlsr-53-persian; real alignment accuracy UNVERIFIED until Phase 2",
+      "key_dependencies": [
+        "ctranslate2>=4.5.0",
+        "faster-whisper>=1.2.0",
+        "torch~=2.8.0",
+        "torchaudio~=2.8.0",
+        "torchvision~=0.23.0",
+        "torchcodec>=0.6.0,<0.8.0",
+        "pyannote-audio>=4.0.0,<4.2",
+        "triton>=3.3.0 (linux x86_64)",
+        "transformers>=4.48.0",
+        "scipy>=1.15.1",
+        "pandas>=2.2.3",
+        "numpy>=2.1.0"
+      ],
+      "phase": "Phase 2",
+      "status": "DEFERRED_PENDING_PHASE2_BENCHMARK",
+      "notes": "DEPENDENCY CONFLICT ALERT: whisperx 3.8.6 constrains pyannote-audio<4.2, conflicting with latest pyannote-audio 4.2.0. Also pulls torch/triton; isolate in separate speech venv."
+    },
+    {
+      "name": "silero-vad",
+      "repo": "https://github.com/snakers4/silero-vad",
+      "upstream_latest": "v6.3 (2026-11-23)",
+      "pypi_latest": "6.3",
+      "pinned_version": "6.3 (extra: [onnx-cpu], planned Phase 2)",
+      "code_license": "MIT (verified in LICENSE file; note README badge alt-text erroneously displays CC BY-NC 4.0)",
+      "model_license": "MIT (bundled with package)",
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 250,
+      "persian_support": "Trained on 6000+ languages; language-agnostic acoustic VAD (Persian boundary accuracy to verify in Phase 2)",
+      "key_dependencies": [
+        "onnxruntime>=1.16.1",
+        "numpy (for [onnx-cpu] without torch)"
+      ],
+      "phase": "Phase 2",
+      "status": "DEFERRED_PENDING_PHASE2_BENCHMARK",
+      "notes": "Lightweight CPU ONNX option avoids PyTorch dependency (<1ms per 30ms chunk on 1 CPU thread per upstream README)."
+    },
+    {
+      "name": "pyannote-audio",
+      "repo": "https://github.com/pyannote/pyannote-audio",
+      "upstream_latest": "4.2.0 (2026-12-03)",
+      "pypi_latest": "4.2.0",
+      "pinned_version": "4.1.1 (if co-installed with whisperx 3.8.6) — NOT ENABLED",
+      "code_license": "MIT",
+      "model_license": "CC-BY-4.0 (pyannote/speaker-diarization-community-1, GATED: auto)",
+      "requires_model_access": true,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 2500,
+      "persian_support": "Acoustic speaker diarization (language-agnostic, unverified on Shin cameraman overlaps)",
+      "key_dependencies": [
+        "torch",
+        "torchaudio",
+        "HF_TOKEN + accepting gated HF user conditions"
+      ],
+      "phase": "Phase 2",
+      "status": "BLOCKED_REQUIRES_USER_MODEL_CONSENT",
+      "notes": "HF API confirms pyannote/speaker-diarization-community-1 is gated='auto' and requires HF token & user-condition acceptance. Do NOT download or invoke without explicit owner consent."
+    },
+    {
+      "name": "mediapipe",
+      "repo": "https://github.com/google-ai-edge/mediapipe",
+      "upstream_latest": "v1.5.0 (2026-12-18)",
+      "pypi_latest": "1.5.0",
+      "pinned_version": "1.5.0 (planned Phase 3)",
+      "code_license": "Apache-2.0",
+      "model_license": "Apache-2.0 (Face/Hand/Pose .task bundles downloaded separately)",
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 700,
+      "persian_support": "N/A (vision landmark analysis; read-only, never applied as Shin eye tracker)",
+      "key_dependencies": [
+        "absl-py~=2.3",
+        "numpy",
+        "sounddevice~=0.5",
+        "flatbuffers~=25.9",
+        "opencv-contrib-python",
+        "matplotlib"
+      ],
+      "phase": "Phase 3",
+      "status": "DEFERRED_PENDING_PHASE3_BENCHMARK",
+      "notes": "OPENCV CONFLICT ALERT: mediapipe declares opencv-contrib-python while scenedetect declares opencv-python; resolve to a single OpenCV wheel in Phase 3 isolated vision venv."
+    },
+    {
+      "name": "opencv",
+      "repo": "https://github.com/opencv/opencv",
+      "upstream_latest": "5.1.0 (2026-11-06)",
+      "pypi_latest": "opencv-python-headless 5.1.0.95",
+      "pinned_version": "4.14.0.94 or 5.1.0.95 (TBD in Phase 3 compatibility test)",
+      "code_license": "Apache-2.0",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 300,
+      "persian_support": "N/A (image processing, optical flow, RANSAC, sharpness/exposure metrics)",
+      "key_dependencies": [
+        "numpy"
+      ],
+      "phase": "Phase 3",
+      "status": "DEFERRED_PENDING_PHASE3_BENCHMARK",
+      "notes": "OpenCV 5.1.0 is brand-new (Nov 2026); verify MediaPipe & PySceneDetect API compatibility before choosing 5.x vs 4.14.x."
+    },
+    {
+      "name": "librosa",
+      "repo": "https://github.com/librosa/librosa",
+      "upstream_latest": "1.1.0 (2026-12-14 GitHub release)",
+      "pypi_latest": "1.0.1 (PyPI lags GH by 1 minor)",
+      "pinned_version": "1.0.1 (planned Phase 4)",
+      "code_license": "ISC",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 400,
+      "persian_support": "Language-agnostic acoustic prosody (RMS, F0, onset, tempo, pauses)",
+      "key_dependencies": [
+        "numpy",
+        "scipy",
+        "numba",
+        "soundfile",
+        "scikit-learn"
+      ],
+      "phase": "Phase 4",
+      "status": "DEFERRED_PENDING_PHASE4",
+      "notes": "Pure CPU signal processing; verify PyPI 1.1.0 release or stay pinned on 1.0.1."
+    },
+    {
+      "name": "RapidFuzz",
+      "repo": "https://github.com/rapidfuzz/RapidFuzz",
+      "upstream_latest": "v4.0.1 (2026-12-17)",
+      "pypi_latest": "4.0.1",
+      "pinned_version": "4.0.1 (planned Phase 5)",
+      "code_license": "MIT",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 30,
+      "persian_support": "Unicode codepoint distance works on Persian text; must normalize ZWNJ/Yeh/Kaf variants first",
+      "key_dependencies": [
+        "none (pure C++ wheel)"
+      ],
+      "phase": "Phase 5",
+      "status": "DEFERRED_PENDING_PHASE5",
+      "notes": "Lightweight, AVX2-accelerated string/sequence similarity for duplicate take clustering."
+    },
+    {
+      "name": "PySceneDetect",
+      "repo": "https://github.com/Breakthrough/PySceneDetect",
+      "upstream_latest": "v0.7.4 (2026-12-05)",
+      "pypi_latest": "0.7.4",
+      "pinned_version": "0.7.4 (planned Phase 3/5)",
+      "code_license": "BSD-3-Clause",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 250,
+      "persian_support": "N/A (visual shot-boundary detection)",
+      "key_dependencies": [
+        "click~=8.0,!=8.3.0",
+        "numpy",
+        "opencv-python",
+        "platformdirs",
+        "tqdm",
+        "optional: av>=9.2"
+      ],
+      "phase": "Phase 3",
+      "status": "DEFERRED_PENDING_PHASE3_BENCHMARK",
+      "notes": "See OpenCV conflict note with mediapipe; supports PyAV backend."
+    },
+    {
+      "name": "auto-editor",
+      "repo": "https://github.com/WyattBlue/auto-editor",
+      "upstream_latest": "31.13.0 (2026-12-19)",
+      "pypi_latest": "31.13.0",
+      "pinned_version": "31.13.0 (reference/comparison only — NOT in active pipeline)",
+      "code_license": "Unlicense",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 250,
+      "persian_support": "Energy/volume threshold only — no Persian semantics or stutter awareness",
+      "key_dependencies": [
+        "Rewritten in Nim (ae.nimble); PyPI packages 31.x wrapper/binary"
+      ],
+      "phase": "Reference Only",
+      "status": "OPTIONAL_DISABLED_BY_POLICY",
+      "notes": "Prompt prohibits blind automatic pause/stutter removal without semantic review; keep disabled in core decision pipeline."
+    },
+    {
+      "name": "OpenTimelineIO",
+      "repo": "https://github.com/AcademySoftwareFoundation/OpenTimelineIO",
+      "upstream_latest": "tag v0.18.1",
+      "pypi_latest": "0.18.1",
+      "pinned_version": "0.18.1 (planned Phase 7)",
+      "code_license": "Apache-2.0",
+      "model_license": null,
+      "requires_model_access": false,
+      "cpu_compatible": true,
+      "estimated_ram_mb": 60,
+      "persian_support": "UTF-8 metadata/clip names; exact RationalTime matches Mehtar Fraction timebase",
+      "key_dependencies": [
+        "none heavy (C++/Python wheel)"
+      ],
+      "phase": "Phase 7",
+      "status": "DEFERRED_PENDING_PHASE7",
+      "notes": "Ideal timeline interchange export format for timeline.otio; exact RationalTime(value, rate)."
+    }
+  ]
+}

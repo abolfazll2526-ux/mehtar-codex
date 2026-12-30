@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mehtar.local/schemas/event_cut.schema.json",
+  "title": "Mehtar Multimodal Event / Cut Contract (Phase 6 Target Schema)",
+  "description": "Forward contract defined in Phase 0/1; generation is NOT_ASSESSED until Phases 2-6 are implemented and verified.",
+  "type": "object",
+  "required": [
+    "source_id",
+    "start_frame",
+    "end_frame_exclusive",
+    "start_pts",
+    "end_pts",
+    "type",
+    "observations",
+    "confidence",
+    "uncertainty",
+    "evidence_ids",
+    "decision",
+    "review_status"
+  ],
+  "properties": {
+    "source_id": { "type": "string" },
+    "start_frame": { "type": "integer", "minimum": 0 },
+    "end_frame_exclusive": { "type": "integer", "minimum": 1 },
+    "start_pts": { "type": "integer" },
+    "end_pts": { "type": "integer" },
+    "type": { "type": "string" },
+    "observations": { "type": "array", "items": { "type": "object" } },
+    "confidence": { "type": ["number", "null"], "minimum": 0, "maximum": 1 },
+    "uncertainty": { "type": ["object", "null"] },
+    "evidence_ids": { "type": "array", "items": { "type": "string" } },
+    "decision": { "type": ["string", "null"] },
+    "review_status": { "type": "string", "enum": ["PENDING_REVIEW", "APPROVED", "REJECTED", "MODIFIED", "NOT_ASSESSED"] }
+  }
+}

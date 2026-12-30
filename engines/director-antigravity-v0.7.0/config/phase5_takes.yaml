@@ -1,0 +1,87 @@
+phase: 5
+engine_version: "0.5.0"
+execution_mode: "cpu_only"
+calibration_status: "UNCALIBRATED_INITIAL_HEURISTIC"
+
+policy:
+  allow_paid_apis: false
+  allow_external_upload: false
+  allow_gemini_as_reference: false
+  apply_cuts_or_effects: false
+  build_timeline_or_render: false
+  auto_select_final_take: false
+  guess_speaker_identity: false
+
+inputs:
+  manifest_path: "workspace/manifest.json"
+  phase2_1_dir: "workspace/phase2_1"
+  phase3_dir: "workspace/phase3"
+  phase4_dir: "workspace/phase4"
+  glossary_path: "config/glossary_fa.yaml"
+  reference_beats_path: "config/phase5_reference_beats.yaml"
+
+grouping:
+  merge_adjacent_gap_sec: 0.35
+  correction_echo_max_gap_sec: 0.45
+  correction_echo_max_tokens: 5
+  cluster_token_set_min: 58.0
+  cluster_partial_min: 72.0
+  incomplete_length_ratio_max: 0.62
+  incomplete_ending_tokens:
+    - "برای"
+    - "که"
+    - "و"
+    - "از"
+    - "به"
+    - "تا"
+    - "در"
+    - "با"
+    - "یا"
+    - "فقط"
+  crew_cue_keywords:
+    - "یه بار دیگه"
+    - "دوباره بگی"
+    - "سه دو یک"
+    - "3 2 1"
+    - "اکشن"
+    - "شروع"
+
+# All weights and thresholds are explicitly UNCALIBRATED initial heuristics.
+# Mehtar creative preference: better delivery > prettier image when lighting/framing are recoverable
+# and no critical error exists. Unassessed sub-criteria are EXCLUDED from denominator (never zero).
+scoring_uncalibrated:
+  top_weights:
+    delivery_expression: 0.42
+    content_integrity: 0.30
+    visual_quality: 0.28
+  sub_weights:
+    delivery_expression:
+      snr_cleanliness: 0.25
+      observable_dynamic_range: 0.15
+      acoustic_quarantine_low: 0.25
+      rhythm_fit: 0.20
+      asr_acoustic_intelligibility: 0.15
+    content_integrity:
+      completeness: 0.35
+      asr_3way_agreement: 0.25
+      word_confidence_proxy: 0.20
+      scenario_beat_match: 0.20
+    visual_quality:
+      face_sharpness_proxy: 0.25
+      camera_stability: 0.20
+      exposure_recoverability_proxy: 0.20
+      framing_safe_zone: 0.20
+      gesture_presence: 0.15
+  thresholds:
+    ambient_noise_floor_warn_dbfs: -38.0
+    f0_ceiling_warn_hz: 498.0
+    recoverable_highlight_ge235_max: 0.28
+    severe_highlight_ge250_max: 0.18
+    loud_unintelligible_min_rms_dbfs: -24.0
+    loud_unintelligible_min_flatness: 0.28
+    loud_unintelligible_max_word_conf: 0.55
+    hook_rate_target_range: [3.2, 5.4]
+    body_rate_target_range: [2.8, 5.0]
+    closing_rate_target_range: [2.5, 4.6]
+    high_disagreement_count_warn: 2
+    evidence_audio_pad_ms: 350.0

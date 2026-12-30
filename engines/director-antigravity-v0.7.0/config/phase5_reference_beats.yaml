@@ -1,0 +1,21 @@
+# Reference beats extracted strictly as DATA from inputs/docs/MEHTAR-CREATIVE-DIRECTION-BRIEF-FA.txt (section 3).
+# IMPORTANT: Section 3 is NOT a full verbatim script for all rushes. Beats absent from section 3
+# MUST remain NOT_ASSESSED for scenario match (never scored 0).
+reference_origin: "MEHTAR-CREATIVE-DIRECTION-BRIEF-FA.txt:section_3"
+is_full_verbatim_script: false
+verification_status: "BRIEF_DATA_ONLY_NOT_HUMAN_APPROVED_SCRIPT"
+
+beats:
+  - beat_id: "BEAT_HOOK_01"
+    role: "hook"
+    expected_position: "opening"
+    reference_text_fa: "خیلی از مربی‌های کاربلد زنجان دلشون پر از ایده و شوقه اما هنر و علمشون مثل چراغیه که پشت درهای بسته مونده نه دیده می‌شه و نه به بچه‌ها می‌رسه"
+    required_keywords: ["مربی", "زنجان", "ایده", "شوق", "هنر", "علم", "چراغ", "بچه‌ها"]
+    brief_notes: "Opening hook beat; creative brief section 3 references typography and water-drop transitions on chest area."
+
+  - beat_id: "BEAT_CLOSING_01"
+    role: "closing"
+    expected_position: "end_only"
+    reference_text_fa: "زبون خنده بچه‌ها رو بلدی"
+    required_keywords: ["زبون", "خنده", "بچه‌ها", "بلدی"]
+    brief_notes: "Creative brief line 7 & 23 mandate placing 'زبون خنده بچه‌ها رو بلدی' at the END, never before main body beats."

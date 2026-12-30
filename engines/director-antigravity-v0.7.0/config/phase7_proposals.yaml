@@ -1,0 +1,49 @@
+phase: 7
+engine_version: "0.7.0"
+execution_mode: "cpu_only"
+
+policy:
+  allow_paid_apis: false
+  allow_external_upload: false
+  allow_gemini_as_reference: false
+  apply_edits_or_cuts: false
+  render_video: false
+  auto_select_final_take: false
+  apply_effects_in_nle: false
+  allow_hybrid_audio_video_without_lipsync: false
+  # Shin-specific mandatory constraints (MHT-04-04, MHT-05-07, MHT-12-02)
+  shin_allow_eye_tracker: false
+  shin_allow_3d_camera_tracker: false
+  shin_allow_arrows: false
+
+inputs:
+  manifest_path: "workspace/manifest.json"
+  standard_rules_path: "inputs/standards/mehtar_standard_v1/MEHTAR-Standard-Rules-v1.0.json"
+  standard_template_path: "inputs/standards/mehtar_standard_v1/MEHTAR-Project-Template-v1.0.json"
+  phase2_1_dir: "workspace/phase2_1"
+  phase3_dir: "workspace/phase3"
+  phase4_dir: "workspace/phase4"
+  phase5_dir: "workspace/phase5"
+  phase6_dir: "workspace/phase6"
+
+brand:
+  project_id: "MEHTAR-SHIN-RECRUITMENT-2026"
+  brand_name: "خانه بازی شین (@shinlaand)"
+  location: "زنجان"
+  output_spec: "1080x1920 vertical, Rec.709 SDR, 25fps source rate, H.264 High / AAC 48kHz"
+  palette_pastel: ["#F8C8DC", "#BFE9FF", "#D9C7FA", "#FFF8ED"]
+  fonts:
+    body_small: "Meem Light/Regular"
+    headline: "Meem Black"
+    accent_contrast: "Manli"
+  music_policy: "Only user-authorized music file (second half of user-selected track per brief/MHT-10-05); unavailable in local workspace -> CONDITIONAL / NOT_ASSESSED."
+  special_square_phrase: "دلشون پر از ایده و شوقه"
+
+editing:
+  min_shortenable_dead_air_ms: 450.0
+  preserve_meaningful_pause_ms: 250.0
+  default_j_cut_proposal_frames: 4
+  default_l_cut_proposal_frames: 4
+  default_soft_dissolve_max_frames: 6
+  hook_pace_note: "Cut tight on dialogue energy without clipping syllables; never remove required words."
+  body_pace_note: "Natural conversational pacing; preserve breathing and meaningful pauses."

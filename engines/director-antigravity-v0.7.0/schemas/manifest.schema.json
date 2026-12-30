@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mehtar.local/schemas/manifest.schema.json",
+  "title": "Mehtar Phase 1 Media Manifest",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "engine_version",
+    "generated_at_utc",
+    "config_sha256",
+    "host_profile",
+    "phase_status",
+    "sources",
+    "reference_assets",
+    "deferred_artifacts"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "engine_version": { "type": "string" },
+    "generated_at_utc": { "type": "string" },
+    "config_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+    "host_profile": { "type": "object" },
+    "phase_status": { "type": "object" },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/$defs/mediaEntry" }
+    },
+    "reference_assets": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/mediaEntry" }
+    },
+    "deferred_artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "status", "reason"],
+        "properties": {
+          "drive_id": { "type": ["string", "null"] },
+          "name": { "type": "string" },
+          "status": { "type": "string" },
+          "reason": { "type": "string" }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "mediaEntry": {
+      "type": "object",
+      "required": [
+        "source_id",
+        "role",
+        "path",
+        "filename",
+        "size_bytes",
+        "sha256",
+        "sha256_after_ingest",
+        "source_unchanged",
+        "probe",
+        "vfr",
+        "av_sync",
+        "frame_map_path",
+        "proxy",
+        "audio_16k",
+        "evidence_images",
+        "status"
+      ],
+      "properties": {
+        "source_id": { "type": "string" },
+        "role": { "type": "string", "enum": ["raw_rush_proxy", "raw_rush_4k", "reference_edit"] },
+        "path": { "type": "string" },
+        "filename": { "type": "string" },
+        "size_bytes": { "type": "integer", "minimum": 0 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "sha256_after_ingest": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "source_unchanged": { "type": "boolean" },
+        "probe": { "type": "object" },
+        "vfr": { "type": "object" },
+        "av_sync": { "type": "object" },
+        "frame_map_path": { "type": "string" },
+        "proxy": { "type": ["object", "null"] },
+        "audio_16k": { "type": ["object", "null"] },
+        "evidence_images": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "status": { "type": "string", "enum": ["OK", "WARNING", "FAILED", "NOT_ASSESSED"] }
+      }
+    }
+  }
+}

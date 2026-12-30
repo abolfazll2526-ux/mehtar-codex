@@ -1,0 +1,43 @@
+phase: 6
+engine_version: "0.6.0"
+execution_mode: "cpu_only"
+calibration_status: "UNCALIBRATED_EVIDENCE_FUSION_NOT_HUMAN_VALIDATED"
+
+policy:
+  allow_paid_apis: false
+  allow_external_upload: false
+  allow_gemini_as_reference: false
+  apply_cuts_or_edits: false
+  delete_takes: false
+  auto_select_final_take: false
+  build_otio_or_timeline: false
+  render_video: false
+  guess_speaker_identity: false
+
+inputs:
+  manifest_path: "workspace/manifest.json"
+  phase2_dir: "workspace/phase2"
+  phase2_1_dir: "workspace/phase2_1"
+  phase3_dir: "workspace/phase3"
+  phase4_dir: "workspace/phase4"
+  phase5_dir: "workspace/phase5"
+  glossary_path: "config/glossary_fa.yaml"
+  reference_beats_path: "config/phase5_reference_beats.yaml"
+
+# Explicitly recorded Phase 5 human/agent frame inspection observations treated as DATA
+# (not claimed as automated CV output).
+phase5_visual_inspection_notes:
+  - conflict_type: "FOREGROUND_DARK_OBJECT_NOT_IN_PROXY_METRIC"
+    severity: "MEDIUM"
+    source_ids: ["C1532"]
+    beat_or_group_id: "GRP_BEAT_CLOSING_01_04"
+    evidence_ids: ["TAKE_C1532_04", "TAKE_C1532_07"]
+    blocks_auto_selection: false
+    summary: "در فریم‌های شاهد C1532 جسم تیره (لپ‌تاپ/پایه) در گوشهٔ پایین راست پیش‌زمینه دیده می‌شود که در متریک عددی پروکسی صورت/متن فاز ۳ ثبت نشده است."
+  - conflict_type: "OBSERVED_WARMER_SMILE_VARIANT"
+    severity: "INFO"
+    source_ids: ["C1532"]
+    beat_or_group_id: "GRP_BEAT_CLOSING_01_04"
+    evidence_ids: ["TAKE_C1532_04", "TAKE_C1532_07"]
+    blocks_auto_selection: false
+    summary: "در بازرسی چشمی فریم میانی، TAKE_C1532_07 (f0658) لبخند گرم‌تری نسبت به TAKE_C1532_04 (f0370) نشان می‌دهد؛ صرفاً مشاهدهٔ تک‌فریم است و نیاز به بازبینی کل شات دارد."

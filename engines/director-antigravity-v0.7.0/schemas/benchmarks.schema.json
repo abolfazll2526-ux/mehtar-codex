@@ -1,0 +1,40 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://mehtar.local/schemas/benchmarks.schema.json",
+  "title": "Mehtar Benchmarks Report",
+  "type": "object",
+  "required": ["schema_version", "generated_at_utc", "command", "host_profile", "stages", "totals"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "1.0.0" },
+    "generated_at_utc": { "type": "string" },
+    "command": { "type": "string" },
+    "host_profile": { "type": "object" },
+    "stages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["stage", "wall_sec", "cpu_user_sec", "cpu_sys_sec", "self_peak_rss_mb", "children_peak_rss_mb", "status"],
+        "properties": {
+          "stage": { "type": "string" },
+          "wall_sec": { "type": "number", "minimum": 0 },
+          "cpu_user_sec": { "type": "number", "minimum": 0 },
+          "cpu_sys_sec": { "type": "number", "minimum": 0 },
+          "rss_before_mb": { "type": ["number", "null"] },
+          "rss_after_mb": { "type": ["number", "null"] },
+          "self_peak_rss_mb": { "type": "number", "minimum": 0 },
+          "children_peak_rss_mb": { "type": "number", "minimum": 0 },
+          "status": { "type": "string", "enum": ["OK", "FAILED", "NOT_ASSESSED"] },
+          "metadata": { "type": "object" }
+        }
+      }
+    },
+    "totals": {
+      "type": "object",
+      "required": ["total_wall_sec", "combined_max_rss_mb"],
+      "properties": {
+        "total_wall_sec": { "type": "number", "minimum": 0 },
+        "combined_max_rss_mb": { "type": "number", "minimum": 0 }
+      }
+    }
+  }
+}

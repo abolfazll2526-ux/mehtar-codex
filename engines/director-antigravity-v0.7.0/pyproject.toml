@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mehtar-rush-engine"
+version = "0.7.0"
+description = "CPU-first, local, reproducible media intelligence engine for Persian video rushes (Phase 0 & Phase 1 active)."
+readme = "README.fa.md"
+requires-python = ">=3.11,<3.14"
+license = "LicenseRef-Proprietary-Internal"
+dependencies = [
+    "av==19.1.0",
+    "PyYAML==6.0.5",
+    "jsonschema==4.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+]
+# Heavy ML stacks are intentionally isolated and NOT activated until benchmarked:
+# phase2_speech: see config/tool_registry.yaml (faster-whisper, silero-vad[onnx-cpu], whisperx in dedicated venv)
+# phase3_vision: mediapipe, opencv-python-headless
+# phase4_prosody: librosa
+# phase5_takes: rapidfuzz
+# phase7_export: opentimelineio
+
+[project.scripts]
+mehtar = "mehtar.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-v"

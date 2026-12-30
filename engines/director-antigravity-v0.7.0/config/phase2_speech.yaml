@@ -1,0 +1,70 @@
+phase: 2
+engine_version: "0.2.0"
+locale: "fa-IR"
+execution_mode: "cpu_only"
+cpu_threads: 4
+allow_pyannote: false
+allow_gated_models: false
+allow_paid_apis: false
+allow_external_upload: false
+allow_gemini_as_reference: false
+
+vad:
+  backend: "silero-vad-onnx-cpu"
+  threshold: 0.45
+  min_speech_duration_ms: 120
+  min_silence_duration_ms: 150
+  # Margins tested during Phase 2 ablation to verify zero syllable clipping:
+  margin_ablation_ms: [0, 120, 250, 350]
+  default_margin_ms: 250
+  merge_gap_ms: 180
+  chunk_overlap_ms: 60
+
+asr:
+  backend: "faster-whisper"
+  device: "cpu"
+  compute_type: "int8"
+  language: "fa"
+  beam_size: 5
+  best_of: 5
+  temperature: [0.0, 0.2, 0.4, 0.6]
+  compression_ratio_threshold: 2.2
+  log_prob_threshold: -1.0
+  no_speech_threshold: 0.6
+  repetition_penalty: 1.05
+  condition_on_previous_text: false
+  # Compare small and medium; large-v3 only if warranted and approved by resources
+  models_to_benchmark:
+    - id: "small"
+      hf_repo: "Systran/faster-whisper-small"
+    - id: "medium"
+      hf_repo: "Systran/faster-whisper-medium"
+  enable_large_v3: false
+  default_export_model: "medium"
+  default_export_vad_mode: "vad_padded"
+
+alignment:
+  backend: "whisperx"
+  device: "cpu"
+  language_code: "fa"
+  model_name: "jonatasgrosman/wav2vec2-large-xlsr-53-persian"
+  batch_size: 4
+  return_char_alignments: false
+
+events:
+  pause_short_min_ms: 150
+  pause_medium_min_ms: 450
+  pause_long_min_ms: 900
+  breath_energy_dbfs_min: -52.0
+  breath_energy_dbfs_max: -28.0
+  low_confidence_threshold: 0.65
+  target_median_word_err_ms: 80.0
+  target_p95_word_err_ms: 200.0
+  max_evidence_items_per_source: 8
+  evidence_pad_ms: 250
+
+deferred_artifacts:
+  gemini_reanalysis:
+    drive_id: "1yC-KTbPRoN2mkYOb8FiDdrCfZFhtaIxa"
+    name: "MEHTAR-SHIN-GEMINI-REANALYSIS-FA.txt"
+    status: "DEFERRED_TO_PHASE_8"
